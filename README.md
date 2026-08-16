@@ -1,4 +1,4 @@
-# NDVI Drone 🌾🛸
+# NDVI Drone 
 
 **Precision-agriculture drone system for real-time vegetation health monitoring using NDVI (Normalized Difference Vegetation Index) analysis.**
 
