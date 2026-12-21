@@ -1,0 +1,383 @@
+{
+ "ref_oracle_const_tile_mean": {
+  "measured": true,
+  "dataset": "data2019_miniscale",
+  "description": "constant = the test tile's own mean NIR; ORACLE, not deployable",
+  "uses_ground_truth": true,
+  "split": "test (held-out fields)",
+  "n_tiles": 3030,
+  "n_fields": 185,
+  "complete_test_set": true,
+  "training": null,
+  "seed": 42,
+  "metrics": {
+   "nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.08508953425351358,
+    "tile_median": 0.08151384572549603,
+    "tile_std": 0.03812248208743595,
+    "pixel_weighted_mean": 0.08378536447805854
+   },
+   "nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.10829880130156655,
+    "tile_median": 0.10518384990765553,
+    "tile_std": 0.04497933020960814,
+    "pixel_weighted_mean": 0.10656892612351564,
+    "pooled": 0.11534443778009973
+   },
+   "nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.3595107199065787,
+    "tile_median": 0.31730271354537487,
+    "tile_std": 0.2293025576119374,
+    "pixel_weighted_mean": 0.3590230362089896
+   },
+   "nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 20.14175728199099,
+    "tile_median": 19.561018752619667,
+    "tile_std": 3.9988970900488683,
+    "pixel_weighted_mean": 20.278710393872124
+   },
+   "ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.09179840010609719,
+    "tile_median": 0.0786571505689595,
+    "tile_std": 0.05191626187210025,
+    "pixel_weighted_mean": 0.08955585238257495
+   },
+   "ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.12189846257983789,
+    "tile_median": 0.10575377212737286,
+    "tile_std": 0.06558857294153896,
+    "pixel_weighted_mean": 0.11899790600357868,
+    "pooled": 0.13493833421335133
+   },
+   "stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1291173120087494,
+    "tile_median": 0.10433893928765466,
+    "tile_std": 0.12050085207740825,
+    "pixel_weighted_mean": 0.12754500990026038
+   },
+   "oracle_rescaled_nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.0850895339252464,
+    "tile_median": 0.0815138545297458,
+    "tile_std": 0.03812248216271441,
+    "pixel_weighted_mean": 0.08378536419200407
+   },
+   "oracle_rescaled_nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.10829880130155897,
+    "tile_median": 0.10518384990765553,
+    "tile_std": 0.044979330209610126,
+    "pixel_weighted_mean": 0.10656892612350782
+   },
+   "oracle_rescaled_nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.35951072028869663,
+    "tile_median": 0.3173027170339399,
+    "tile_std": 0.22930255814084138,
+    "pixel_weighted_mean": 0.35902303654739665
+   },
+   "oracle_rescaled_nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 20.141757281991815,
+    "tile_median": 19.561018752619667,
+    "tile_std": 3.998897090049452,
+    "pixel_weighted_mean": 20.278710393872984
+   },
+   "oracle_rescaled_ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.09179839948408113,
+    "tile_median": 0.0786571505689595,
+    "tile_std": 0.051916261473201546,
+    "pixel_weighted_mean": 0.08955585182534526
+   },
+   "oracle_rescaled_ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1218984619763348,
+    "tile_median": 0.10575377426047922,
+    "tile_std": 0.06558857231029112,
+    "pixel_weighted_mean": 0.1189979054588139
+   },
+   "oracle_rescaled_stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1291173120087494,
+    "tile_median": 0.10433893928765466,
+    "tile_std": 0.12050085207740825,
+    "pixel_weighted_mean": 0.12754500990026038
+   }
+  },
+  "inference_time_per_tile": {
+   "median_s": 0.0003529000000526139,
+   "p90_s": 0.00037103999939063214,
+   "repeats": 20,
+   "warmup": 3,
+   "tile_px": [
+    512,
+    512
+   ],
+   "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD (CPU)"
+  },
+  "figure": "results/figures/rgb2nir_panel_ref_oracle_const_tile_mean.png",
+  "run_dir": "results/runs/20261221-112457-556700"
+ },
+ "baseline": {
+  "measured": true,
+  "dataset": "data2019_miniscale",
+  "description": "HistGradientBoosting on RGB + texture features",
+  "uses_ground_truth": false,
+  "split": "test (held-out fields)",
+  "n_tiles": 3030,
+  "n_fields": 185,
+  "complete_test_set": true,
+  "training": null,
+  "seed": 42,
+  "metrics": {
+   "nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.0925846266796655,
+    "tile_median": 0.08527031353128145,
+    "tile_std": 0.04538165799990742,
+    "pixel_weighted_mean": 0.09191049107302769
+   },
+   "nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.11124838492824786,
+    "tile_median": 0.10666657134060833,
+    "tile_std": 0.047361791930875814,
+    "pixel_weighted_mean": 0.11041976932766427,
+    "pooled": 0.11990606915667311
+   },
+   "nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.5489270100057869,
+    "tile_median": 0.5757876021362716,
+    "tile_std": 0.159893285445846,
+    "pixel_weighted_mean": 0.5507720103732788
+   },
+   "nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 19.892248724020163,
+    "tile_median": 19.43943332925972,
+    "tile_std": 3.904046459733577,
+    "pixel_weighted_mean": 19.94687645064399
+   },
+   "ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.09965303581748786,
+    "tile_median": 0.08195721379762831,
+    "tile_std": 0.0607283789103498,
+    "pixel_weighted_mean": 0.09825296675017568
+   },
+   "ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.12370076209443927,
+    "tile_median": 0.10574353125797792,
+    "tile_std": 0.06687111311756073,
+    "pixel_weighted_mean": 0.12192751281574912,
+    "pooled": 0.1385575977873953
+   },
+   "stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1180922169442031,
+    "tile_median": 0.06484794616699219,
+    "tile_std": 0.1328710323742922,
+    "pixel_weighted_mean": 0.11789665308695547
+   },
+   "oracle_rescaled_nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.06545323831714604,
+    "tile_median": 0.0608063144270109,
+    "tile_std": 0.030011243961000262,
+    "pixel_weighted_mean": 0.06503668171632271
+   },
+   "oracle_rescaled_nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.08483313849314503,
+    "tile_median": 0.0803246155938748,
+    "tile_std": 0.03729099928350245,
+    "pixel_weighted_mean": 0.08425011437485251
+   },
+   "oracle_rescaled_nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.5649626296470174,
+    "tile_median": 0.5952929091761945,
+    "tile_std": 0.1784668269990831,
+    "pixel_weighted_mean": 0.567527398351206
+   },
+   "oracle_rescaled_nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 22.32502994408702,
+    "tile_median": 21.903027315561136,
+    "tile_std": 4.082972455418654,
+    "pixel_weighted_mean": 22.380537354903833
+   },
+   "oracle_rescaled_ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.07070321514267401,
+    "tile_median": 0.06191893673892561,
+    "tile_std": 0.034114220878191014,
+    "pixel_weighted_mean": 0.06941092713879328
+   },
+   "oracle_rescaled_ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1003366782809972,
+    "tile_median": 0.08576527989259358,
+    "tile_std": 0.05379995840396622,
+    "pixel_weighted_mean": 0.09819767951844102
+   },
+   "oracle_rescaled_stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.09790879767366195,
+    "tile_median": 0.05024114284984112,
+    "tile_std": 0.10395227790740337,
+    "pixel_weighted_mean": 0.09834438833309965
+   }
+  },
+  "inference_time_per_tile": {
+   "median_s": 1.202055200000359,
+   "p90_s": 1.2275995000007243,
+   "repeats": 20,
+   "warmup": 3,
+   "tile_px": [
+    512,
+    512
+   ],
+   "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD (CPU)"
+  },
+  "figure": "results/figures/rgb2nir_panel_baseline.png",
+  "run_dir": "results/runs/20261221-113329-981987"
+ },
+ "ref_const_train_mean": {
+  "measured": true,
+  "dataset": "data2019_miniscale",
+  "description": "constant = training-set mean NIR (0.4474); deployable",
+  "uses_ground_truth": false,
+  "split": "test (held-out fields)",
+  "n_tiles": 3030,
+  "n_fields": 185,
+  "complete_test_set": true,
+  "training": null,
+  "seed": 42,
+  "metrics": {
+   "nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.15299485771315388,
+    "tile_median": 0.15100485105357958,
+    "tile_std": 0.05493141295505047,
+    "pixel_weighted_mean": 0.15242961391663443
+   },
+   "nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.17427608994244614,
+    "tile_median": 0.17411209641283798,
+    "tile_std": 0.05418997534136348,
+    "pixel_weighted_mean": 0.173417476286562,
+    "pooled": 0.18134377479514294
+   },
+   "nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.328492275287972,
+    "tile_median": 0.30244066210581033,
+    "tile_std": 0.19493095831738855,
+    "pixel_weighted_mean": 0.3285915269029377
+   },
+   "nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 15.633841442839657,
+    "tile_median": 15.183422098506734,
+    "tile_std": 2.9353009471668265,
+    "pixel_weighted_mean": 15.666281454812033
+   },
+   "ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.16757623748049164,
+    "tile_median": 0.13921835405387645,
+    "tile_std": 0.09673613373824007,
+    "pixel_weighted_mean": 0.165840211857667
+   },
+   "ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.194617835478732,
+    "tile_median": 0.16269409991804737,
+    "tile_std": 0.10329465635295845,
+    "pixel_weighted_mean": 0.192189710279372,
+    "pooled": 0.2166675111220267
+   },
+   "stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.2553365687409819,
+    "tile_median": 0.23411219466172706,
+    "tile_std": 0.21701524373980097,
+    "pixel_weighted_mean": 0.2554904554334006
+   },
+   "oracle_rescaled_nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.0850895339252464,
+    "tile_median": 0.0815138545297458,
+    "tile_std": 0.03812248216271441,
+    "pixel_weighted_mean": 0.08378536419200407
+   },
+   "oracle_rescaled_nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.10829880130155897,
+    "tile_median": 0.10518384990765553,
+    "tile_std": 0.044979330209610126,
+    "pixel_weighted_mean": 0.10656892612350782
+   },
+   "oracle_rescaled_nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.35951072028869663,
+    "tile_median": 0.3173027170339399,
+    "tile_std": 0.22930255814084138,
+    "pixel_weighted_mean": 0.35902303654739665
+   },
+   "oracle_rescaled_nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 20.141757281991815,
+    "tile_median": 19.561018752619667,
+    "tile_std": 3.998897090049452,
+    "pixel_weighted_mean": 20.278710393872984
+   },
+   "oracle_rescaled_ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.09179839948408113,
+    "tile_median": 0.0786571505689595,
+    "tile_std": 0.051916261473201546,
+    "pixel_weighted_mean": 0.08955585182534526
+   },
+   "oracle_rescaled_ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1218984619763348,
+    "tile_median": 0.10575377426047922,
+    "tile_std": 0.06558857231029112,
+    "pixel_weighted_mean": 0.1189979054588139
+   },
+   "oracle_rescaled_stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1291173120087494,
+    "tile_median": 0.10433893928765466,
+    "tile_std": 0.12050085207740825,
+    "pixel_weighted_mean": 0.12754500990026038
+   }
+  },
+  "inference_time_per_tile": {
+   "median_s": 0.00023874999988038326,
+   "p90_s": 0.00024353999924642267,
+   "repeats": 20,
+   "warmup": 3,
+   "tile_px": [
+    512,
+    512
+   ],
+   "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD (CPU)"
+  },
+  "figure": "results/figures/rgb2nir_panel_ref_const_train_mean.png",
+  "run_dir": "results/runs/20261221-124138-100754"
+ }
+}

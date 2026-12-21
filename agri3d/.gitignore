@@ -1,0 +1,6 @@
+data/raw/
+*.tar.gz
+models/
+# panels show Agriculture-Vision imagery; licence forbids redistribution
+results/**/rgb2nir_panel_*.png
+*.part

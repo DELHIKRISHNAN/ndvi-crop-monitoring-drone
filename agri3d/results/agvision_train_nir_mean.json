@@ -1,0 +1,7 @@
+{
+ "dataset": "data2019_miniscale",
+ "mean": 0.4473710139569114,
+ "n_pixels": 3723461713,
+ "seed": 42,
+ "n_tiles": 15789
+}

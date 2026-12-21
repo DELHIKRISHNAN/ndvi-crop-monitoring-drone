@@ -1,0 +1,26 @@
+{
+ "data2017_miniscale": {
+  "measured": true,
+  "sample": "all tiles in the archive",
+  "mask": "field_bounds only",
+  "min_jump": 200,
+  "flag_share": 0.001,
+  "n_tiles": 8345,
+  "n_fields": 615,
+  "mean_jump_share": 0.0368504180387948,
+  "n_flagged": 6425,
+  "share_flagged": 0.7699221090473337
+ },
+ "data2019_miniscale": {
+  "measured": true,
+  "sample": "all tiles in the archive",
+  "mask": "field_bounds only",
+  "min_jump": 200,
+  "flag_share": 0.001,
+  "n_tiles": 22627,
+  "n_fields": 1234,
+  "mean_jump_share": 5.935267894243666e-07,
+  "n_flagged": 2,
+  "share_flagged": 8.838997657665621e-05
+ }
+}

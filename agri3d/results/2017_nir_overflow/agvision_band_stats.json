@@ -1,0 +1,55 @@
+{
+ "measured": true,
+ "seed": 42,
+ "band_stats": {
+  "n_tiles": 8345,
+  "n_fields": 615,
+  "tile_nir_mean": {
+   "mean": 0.5339888226881472,
+   "std": 0.1741714681425479,
+   "p5": 0.2227760523557663,
+   "p95": 0.8024125456809996
+  },
+  "icc_tile_nir_mean_between_fields": 0.7042586238059207,
+  "icc_tile_red_mean_between_fields": 0.9114014031864749,
+  "corr_tile_nir_mean_vs_red_mean": 0.11628003360316376,
+  "field_nir_p5": {
+   "median": 0.06666667014360428,
+   "iqr": [
+    0.0235294122248888,
+    0.29205883592367177
+   ]
+  },
+  "field_nir_p95": {
+   "median": 0.9372549057006836,
+   "iqr": [
+    0.7980392277240753,
+    0.9686274528503418
+   ]
+  },
+  "share_valid_pixels_nir_at_0": 0.012429623007058249,
+  "share_valid_pixels_nir_at_255": 0.006822159187767794
+ },
+ "baseline_test_tile_mean": {
+  "baseline_raw": {
+   "nir_mae": 0.24191185416679767,
+   "nir_ssim": 0.19459862916891396,
+   "ndvi_mae": 0.2687148760790625,
+   "stress_flip_share": 0.3289058574132618
+  },
+  "baseline_oracle_moment_matched": {
+   "nir_mae": 0.19017830678855532,
+   "nir_ssim": 0.17930709666645653,
+   "ndvi_mae": 0.233465858967696,
+   "stress_flip_share": 0.2608185552156184
+  },
+  "oracle_constant_true_mean": {
+   "nir_mae": 0.15411435151736116,
+   "nir_ssim": 0.33125992686384914,
+   "ndvi_mae": 0.1829497905043206,
+   "stress_flip_share": 0.22842758993435822
+  }
+ },
+ "note": "oracle rows use the real NIR of each test tile; they bound how much error comes from the intensity level and are NOT deployable results",
+ "paper_preprocessing": "Chiu et al. 2020, Sec. 3.2: per field image and per channel, pixels clipped to [p5-0.4(p95-p5), p95+0.4(p95-p5)]; 2017 images were 'already stored' as 0-255. 2017 RGB and NIR came from two separate Canon SLRs at 15 cm/px."
+}

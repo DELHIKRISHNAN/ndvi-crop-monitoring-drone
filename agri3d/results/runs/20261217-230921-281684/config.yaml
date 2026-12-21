@@ -1,0 +1,61 @@
+script: evaluate_rgb2nir.py
+timestamp: 20261217-230921-281684
+git_commit: 6287f581f58c665141f395badd34fbed4ac3c5be
+python: 3.10.0
+argv:
+- C:\Users\user\Downloads\ndvi-crop-monitoring-drone-main\ndvi-crop-monitoring-drone-main\agri3d\evaluate_rgb2nir.py
+- --model
+- baseline
+- --seed
+- '42'
+config:
+  seed: 42
+  data:
+    agvision_root: C:/Users/user/Downloads/ndvi-crop-monitoring-drone-main/ndvi-crop-monitoring-drone-main/agri3d/data/raw/data2017_miniscale
+    rgb_subdir: field_images/rgb
+    nir_subdir: field_images/nir
+    bounds_subdir: field_bounds
+    masks_subdir: field_masks
+    tile_size: 512
+    split_fractions:
+    - 0.7
+    - 0.15
+    - 0.15
+    split_file: C:/Users/user/Downloads/ndvi-crop-monitoring-drone-main/ndvi-crop-monitoring-drone-main/agri3d/results/agvision_field_split.json
+  ndvi:
+    eps: 1.0e-06
+    severe_stress: 0.2
+    moderate_stress: 0.5
+  baseline:
+    n_train_pixels: 2000000
+    texture_window: 5
+    max_iter: 300
+    learning_rate: 0.1
+    max_leaf_nodes: 63
+  pix2pix:
+    lambda_l1: 100.0
+    lr: 0.0002
+    betas:
+    - 0.5
+    - 0.999
+    batch_size: 8
+    crop: 256
+    epochs: 30
+  diffusion:
+    base_channels: 64
+    train_timesteps: 1000
+    schedule: cosine
+    ddim_steps: 50
+    ddim_eta: 0.0
+    n_samples: 5
+    batch_size: 8
+    crop: 256
+    iterations: 40000
+    lr: 0.0002
+  timing:
+    warmup: 3
+    repeats: 20
+seed_used: 42
+model: baseline
+limit: null
+device: cpu

@@ -1,0 +1,669 @@
+{
+ "baseline": {
+  "measured": true,
+  "description": "HistGradientBoosting on RGB + texture features",
+  "uses_ground_truth": false,
+  "split": "test (held-out fields)",
+  "n_tiles": 1105,
+  "n_fields": 93,
+  "complete_test_set": true,
+  "seed": 42,
+  "metrics": {
+   "nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.24191185416679767,
+    "tile_median": 0.24031654415444414,
+    "tile_std": 0.10733428621505198,
+    "pixel_weighted_mean": 0.24026341461671422
+   },
+   "nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.27224433210466675,
+    "tile_median": 0.2774241630349121,
+    "tile_std": 0.10396128039279214,
+    "pixel_weighted_mean": 0.270562445832901,
+    "pooled": 0.2899265189908731
+   },
+   "nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.19459862916891396,
+    "tile_median": 0.1657301746362869,
+    "tile_std": 0.17362796045909323,
+    "pixel_weighted_mean": 0.19821771347922104
+   },
+   "nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 12.08775092293654,
+    "tile_median": 11.137114310408357,
+    "tile_std": 3.992028180167254,
+    "pixel_weighted_mean": 12.156716488296336
+   },
+   "ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.2687148760790625,
+    "tile_median": 0.24175427703648014,
+    "tile_std": 0.16475323647659448,
+    "pixel_weighted_mean": 0.26536811770907776
+   },
+   "ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.3353108453101727,
+    "tile_median": 0.3153198798451997,
+    "tile_std": 0.18245699475125243,
+    "pixel_weighted_mean": 0.33214271644102855,
+    "pooled": 0.3783599539514351
+   },
+   "stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.3289058574132618,
+    "tile_median": 0.2977752685546875,
+    "tile_std": 0.2476927719624931,
+    "pixel_weighted_mean": 0.3280842605665925
+   },
+   "oracle_rescaled_nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1901783069444522,
+    "tile_median": 0.167785727202267,
+    "tile_std": 0.10647708444484891,
+    "pixel_weighted_mean": 0.18979130520679058
+   },
+   "oracle_rescaled_nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.2459504270553783,
+    "tile_median": 0.2240972302956443,
+    "tile_std": 0.13047866365086477,
+    "pixel_weighted_mean": 0.24553985096424558
+   },
+   "oracle_rescaled_nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.17930709577885076,
+    "tile_median": 0.12747521524429206,
+    "tile_std": 0.20179032534097968,
+    "pixel_weighted_mean": 0.1819646944800298
+   },
+   "oracle_rescaled_nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 13.709822795515075,
+    "tile_median": 12.991270220905335,
+    "tile_std": 5.573244511484814,
+    "pixel_weighted_mean": 13.711270326568902
+   },
+   "oracle_rescaled_ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.23346585913724466,
+    "tile_median": 0.20092183514219772,
+    "tile_std": 0.1645134849146169,
+    "pixel_weighted_mean": 0.23202686873088907
+   },
+   "oracle_rescaled_ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.322709284448234,
+    "tile_median": 0.30635961432127706,
+    "tile_std": 0.20352352229311763,
+    "pixel_weighted_mean": 0.32164377946793765
+   },
+   "oracle_rescaled_stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.2608185507093013,
+    "tile_median": 0.2606353759765625,
+    "tile_std": 0.18607126330420537,
+    "pixel_weighted_mean": 0.26459337889513596
+   }
+  },
+  "inference_time_per_tile": {
+   "median_s": 1.5491790999949444,
+   "p90_s": 1.7835258300154238,
+   "repeats": 20,
+   "warmup": 3,
+   "tile_px": [
+    512,
+    512
+   ],
+   "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD (CPU)"
+  },
+  "figure": "results/2017_nir_overflow/figures/rgb2nir_panel_baseline.png",
+  "run_dir": "results/runs/20261217-230921-281684",
+  "dataset": "data2017_miniscale"
+ },
+ "ref_oracle_const_tile_mean": {
+  "measured": true,
+  "description": "constant = the test tile's own mean NIR; ORACLE, not deployable",
+  "uses_ground_truth": true,
+  "split": "test (held-out fields)",
+  "n_tiles": 1105,
+  "n_fields": 93,
+  "complete_test_set": true,
+  "seed": 42,
+  "metrics": {
+   "nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.15411435151736116,
+    "tile_median": 0.12804953225070628,
+    "tile_std": 0.1008501040000938,
+    "pixel_weighted_mean": 0.1537336490163734
+   },
+   "nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1956966076931805,
+    "tile_median": 0.1784004064233696,
+    "tile_std": 0.10687152460415837,
+    "pixel_weighted_mean": 0.1954656743248869,
+    "pooled": 0.22261452091716386
+   },
+   "nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.33125992686384914,
+    "tile_median": 0.21004689374973096,
+    "tile_std": 0.29010717376954454,
+    "pixel_weighted_mean": 0.3305674645953361
+   },
+   "nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 15.8070064047679,
+    "tile_median": 14.972083211392347,
+    "tile_std": 5.804267844606801,
+    "pixel_weighted_mean": 15.795407524462345
+   },
+   "ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1829497905043206,
+    "tile_median": 0.14353260533349124,
+    "tile_std": 0.1414741863374319,
+    "pixel_weighted_mean": 0.18178696301642078
+   },
+   "ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.26133940209587087,
+    "tile_median": 0.2380857035895389,
+    "tile_std": 0.16668178517594442,
+    "pixel_weighted_mean": 0.2611342528003415,
+    "pooled": 0.3098426994804963
+   },
+   "stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.22842758993435822,
+    "tile_median": 0.18802261352539062,
+    "tile_std": 0.20583554310481272,
+    "pixel_weighted_mean": 0.23247168081511044
+   },
+   "oracle_rescaled_nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1541143515534824,
+    "tile_median": 0.12804952848945672,
+    "tile_std": 0.10085010412480931,
+    "pixel_weighted_mean": 0.15373364903464265
+   },
+   "oracle_rescaled_nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.19569660769317165,
+    "tile_median": 0.1784004064233696,
+    "tile_std": 0.10687152460416445,
+    "pixel_weighted_mean": 0.19546567432487758
+   },
+   "oracle_rescaled_nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.3312599272147435,
+    "tile_median": 0.21004689374973096,
+    "tile_std": 0.29010717392575613,
+    "pixel_weighted_mean": 0.3305674649023652
+   },
+   "oracle_rescaled_nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 15.807006404768913,
+    "tile_median": 14.972083211392347,
+    "tile_std": 5.804267844608302,
+    "pixel_weighted_mean": 15.795407524463403
+   },
+   "oracle_rescaled_ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.18294979001569642,
+    "tile_median": 0.14353258037668554,
+    "tile_std": 0.1414741857033132,
+    "pixel_weighted_mean": 0.18178696257155313
+   },
+   "oracle_rescaled_ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.26133940108541365,
+    "tile_median": 0.23808569005780675,
+    "tile_std": 0.16668178420352708,
+    "pixel_weighted_mean": 0.2611342518524321
+   },
+   "oracle_rescaled_stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.22842758993435822,
+    "tile_median": 0.18802261352539062,
+    "tile_std": 0.20583554310481272,
+    "pixel_weighted_mean": 0.23247168081511044
+   }
+  },
+  "inference_time_per_tile": {
+   "median_s": 0.0008370000141439959,
+   "p90_s": 0.001027960018836893,
+   "repeats": 20,
+   "warmup": 3,
+   "tile_px": [
+    512,
+    512
+   ],
+   "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD (CPU)"
+  },
+  "figure": "results/2017_nir_overflow/figures/rgb2nir_panel_ref_oracle_const_tile_mean.png",
+  "run_dir": "results/runs/20261217-230037-970119",
+  "dataset": "data2017_miniscale"
+ },
+ "ref_const_train_mean": {
+  "measured": true,
+  "description": "constant = training-set mean NIR (0.5331); deployable",
+  "uses_ground_truth": false,
+  "split": "test (held-out fields)",
+  "n_tiles": 1105,
+  "n_fields": 93,
+  "complete_test_set": true,
+  "seed": 42,
+  "metrics": {
+   "nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.2556572822179963,
+    "tile_median": 0.26055617966277955,
+    "tile_std": 0.10402437327321971,
+    "pixel_weighted_mean": 0.25483968509392513
+   },
+   "nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.27698599218422465,
+    "tile_median": 0.28681409633170024,
+    "tile_std": 0.09821159127100486,
+    "pixel_weighted_mean": 0.27627678289959967,
+    "pooled": 0.2932165763350874
+   },
+   "nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.2957346259465581,
+    "tile_median": 0.1889978406127946,
+    "tile_std": 0.26117628028842954,
+    "pixel_weighted_mean": 0.2964095610812534
+   },
+   "nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 11.860488498737068,
+    "tile_median": 10.847990155717309,
+    "tile_std": 3.8142624131057405,
+    "pixel_weighted_mean": 11.888805171968153
+   },
+   "ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.28021495414316844,
+    "tile_median": 0.2559130899048706,
+    "tile_std": 0.1629385946781636,
+    "pixel_weighted_mean": 0.2776619278358577
+   },
+   "ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.33878792016080406,
+    "tile_median": 0.31566680749407017,
+    "tile_std": 0.18129616014178687,
+    "pixel_weighted_mean": 0.3365909244531565,
+    "pooled": 0.3816372313013248
+   },
+   "stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.34547598370313837,
+    "tile_median": 0.2954398552129791,
+    "tile_std": 0.26980212237463447,
+    "pixel_weighted_mean": 0.3443485489809492
+   },
+   "oracle_rescaled_nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1541143515534824,
+    "tile_median": 0.12804952848945672,
+    "tile_std": 0.10085010412480931,
+    "pixel_weighted_mean": 0.15373364903464265
+   },
+   "oracle_rescaled_nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.19569660769317165,
+    "tile_median": 0.1784004064233696,
+    "tile_std": 0.10687152460416445,
+    "pixel_weighted_mean": 0.19546567432487758
+   },
+   "oracle_rescaled_nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.3312599272147435,
+    "tile_median": 0.21004689374973096,
+    "tile_std": 0.29010717392575613,
+    "pixel_weighted_mean": 0.3305674649023652
+   },
+   "oracle_rescaled_nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 15.807006404768913,
+    "tile_median": 14.972083211392347,
+    "tile_std": 5.804267844608302,
+    "pixel_weighted_mean": 15.795407524463403
+   },
+   "oracle_rescaled_ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.18294979001569642,
+    "tile_median": 0.14353258037668554,
+    "tile_std": 0.1414741857033132,
+    "pixel_weighted_mean": 0.18178696257155313
+   },
+   "oracle_rescaled_ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.26133940108541365,
+    "tile_median": 0.23808569005780675,
+    "tile_std": 0.16668178420352708,
+    "pixel_weighted_mean": 0.2611342518524321
+   },
+   "oracle_rescaled_stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.22842758993435822,
+    "tile_median": 0.18802261352539062,
+    "tile_std": 0.20583554310481272,
+    "pixel_weighted_mean": 0.23247168081511044
+   }
+  },
+  "inference_time_per_tile": {
+   "median_s": 0.00021510000806301832,
+   "p90_s": 0.0002370699919993058,
+   "repeats": 20,
+   "warmup": 3,
+   "tile_px": [
+    512,
+    512
+   ],
+   "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD (CPU)"
+  },
+  "figure": "results/2017_nir_overflow/figures/rgb2nir_panel_ref_const_train_mean.png",
+  "run_dir": "results/runs/20261217-230427-985818",
+  "dataset": "data2017_miniscale"
+ },
+ "pix2pix": {
+  "measured": true,
+  "description": "pix2pix",
+  "uses_ground_truth": false,
+  "split": "test (held-out fields)",
+  "n_tiles": 1105,
+  "n_fields": 93,
+  "complete_test_set": true,
+  "training": {
+   "steps_trained": 22950,
+   "steps_planned": 22950,
+   "reduced_training": false
+  },
+  "seed": 42,
+  "metrics": {
+   "nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.2546692718183992,
+    "tile_median": 0.2454240600486986,
+    "tile_std": 0.14543383984092514,
+    "pixel_weighted_mean": 0.24995706825851322
+   },
+   "nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.30424142392462694,
+    "tile_median": 0.3079244800154439,
+    "tile_std": 0.1492306258399005,
+    "pixel_weighted_mean": 0.29938078895499276,
+    "pooled": 0.33419702049784245
+   },
+   "nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.23320509154758992,
+    "tile_median": 0.13374054607328154,
+    "tile_std": 0.24416467517254936,
+    "pixel_weighted_mean": 0.2383231285301497
+   },
+   "nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 11.61992919046959,
+    "tile_median": 10.231115665715894,
+    "tile_std": 5.12484833388736,
+    "pixel_weighted_mean": 11.783803803746467
+   },
+   "ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.28950809137899,
+    "tile_median": 0.2617966036804338,
+    "tile_std": 0.1992737652136815,
+    "pixel_weighted_mean": 0.2828927539316843
+   },
+   "ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.3799575369006982,
+    "tile_median": 0.3676723813604593,
+    "tile_std": 0.21509321854200222,
+    "pixel_weighted_mean": 0.3734627820340604,
+    "pooled": 0.43013565248997987
+   },
+   "stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.34039680406612366,
+    "tile_median": 0.2832183837890625,
+    "tile_std": 0.2583496234179298,
+    "pixel_weighted_mean": 0.3386807302348481
+   },
+   "oracle_rescaled_nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.18593665633923923,
+    "tile_median": 0.15538347489427679,
+    "tile_std": 0.12450108522755726,
+    "pixel_weighted_mean": 0.1847831411352139
+   },
+   "oracle_rescaled_nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.2445854028073539,
+    "tile_median": 0.21504061097426405,
+    "tile_std": 0.1454506471749434,
+    "pixel_weighted_mean": 0.2436162600050242
+   },
+   "oracle_rescaled_nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.25625867353396703,
+    "tile_median": 0.1555295371907181,
+    "tile_std": 0.2652973085419505,
+    "pixel_weighted_mean": 0.2598049281383276
+   },
+   "oracle_rescaled_nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 14.19750155112921,
+    "tile_median": 13.349590294105127,
+    "tile_std": 6.3646126623830455,
+    "pixel_weighted_mean": 14.24227006466729
+   },
+   "oracle_rescaled_ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.23081194556646112,
+    "tile_median": 0.18510360150891583,
+    "tile_std": 0.18062677171763908,
+    "pixel_weighted_mean": 0.22885795925587152
+   },
+   "oracle_rescaled_ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.3261275610636688,
+    "tile_median": 0.302695683462947,
+    "tile_std": 0.21698510168937254,
+    "pixel_weighted_mean": 0.3248565764350779
+   },
+   "oracle_rescaled_stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.24969959312013054,
+    "tile_median": 0.21759033203125,
+    "tile_std": 0.19768726516792157,
+    "pixel_weighted_mean": 0.2524770885565094
+   }
+  },
+  "inference_time_per_tile": {
+   "median_s": 0.010795999987749383,
+   "p90_s": 0.05553762998606544,
+   "repeats": 20,
+   "warmup": 3,
+   "tile_px": [
+    512,
+    512
+   ],
+   "hardware": "NVIDIA GeForce RTX 3060 (GPU)"
+  },
+  "figure": "results/2017_nir_overflow/figures/rgb2nir_panel_pix2pix.png",
+  "run_dir": "results/runs/20261218-185310-375976",
+  "dataset": "data2017_miniscale"
+ },
+ "diffusion": {
+  "measured": true,
+  "description": "diffusion",
+  "uses_ground_truth": false,
+  "split": "test (held-out fields)",
+  "n_tiles": 1105,
+  "n_fields": 93,
+  "complete_test_set": true,
+  "training": {
+   "steps_trained": 40000,
+   "steps_planned": 40000,
+   "reduced_training": false
+  },
+  "seed": 42,
+  "metrics": {
+   "nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.272694212916459,
+    "tile_median": 0.2572137099720493,
+    "tile_std": 0.12647457719047728,
+    "pixel_weighted_mean": 0.2707124445848995
+   },
+   "nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.30706737446650745,
+    "tile_median": 0.30088159423771216,
+    "tile_std": 0.12571430486374344,
+    "pixel_weighted_mean": 0.3049536296140363,
+    "pooled": 0.32959307781453046
+   },
+   "nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.24921112885839714,
+    "tile_median": 0.1575697410012719,
+    "tile_std": 0.24572224277776447,
+    "pixel_weighted_mean": 0.252747284823882
+   },
+   "nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 11.131004675871148,
+    "tile_median": 10.432087568926192,
+    "tile_std": 4.159703011637266,
+    "pixel_weighted_mean": 11.191523883859011
+   },
+   "ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.2899636987121744,
+    "tile_median": 0.24381461483943748,
+    "tile_std": 0.18935679071079434,
+    "pixel_weighted_mean": 0.2863459230053976
+   },
+   "ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.3645023407251118,
+    "tile_median": 0.3370527188001821,
+    "tile_std": 0.20776285838163736,
+    "pixel_weighted_mean": 0.36133052609663874,
+    "pooled": 0.41608420301413696
+   },
+   "stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.3532360842693472,
+    "tile_median": 0.3206634521484375,
+    "tile_std": 0.26394185030393746,
+    "pixel_weighted_mean": 0.35203626354684475
+   },
+   "oracle_rescaled_nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1952287490334019,
+    "tile_median": 0.15935168320615997,
+    "tile_std": 0.13378710203147157,
+    "pixel_weighted_mean": 0.19398542203941063
+   },
+   "oracle_rescaled_nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.25220429742376593,
+    "tile_median": 0.21862938996834494,
+    "tile_std": 0.15540930131064798,
+    "pixel_weighted_mean": 0.2511110049531779
+   },
+   "oracle_rescaled_nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.2540967273536477,
+    "tile_median": 0.15772385651087928,
+    "tile_std": 0.2728983894900515,
+    "pixel_weighted_mean": 0.25638002756726946
+   },
+   "oracle_rescaled_nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 14.077983045198133,
+    "tile_median": 13.205829140212817,
+    "tile_std": 6.645737653567638,
+    "pixel_weighted_mean": 14.124219666888662
+   },
+   "oracle_rescaled_ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.24266400777277436,
+    "tile_median": 0.19086267164305662,
+    "tile_std": 0.1962425775102837,
+    "pixel_weighted_mean": 0.24047479825141846
+   },
+   "oracle_rescaled_ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.33598403937811105,
+    "tile_median": 0.30089758310504294,
+    "tile_std": 0.23330728769950088,
+    "pixel_weighted_mean": 0.3344930124664698
+   },
+   "oracle_rescaled_stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.2610256866487563,
+    "tile_median": 0.22977066040039062,
+    "tile_std": 0.20174992469930597,
+    "pixel_weighted_mean": 0.2650116630476112
+   },
+   "unc_spearman_vs_nir_abs_err": {
+    "n_non_finite": 0,
+    "tile_mean": -0.009917575587081609,
+    "tile_median": 0.0014563274983230032,
+    "tile_std": 0.24039392290803868,
+    "pixel_weighted_mean": -0.006456118574817776
+   },
+   "unc_spearman_vs_ndvi_abs_err": {
+    "n_non_finite": 0,
+    "tile_mean": 0.03777349931160594,
+    "tile_median": 0.03025131149877849,
+    "tile_std": 0.21614167039423432,
+    "pixel_weighted_mean": 0.04115103612475833
+   },
+   "unc_mean_std": {
+    "n_non_finite": 0,
+    "tile_mean": 0.1556860683763998,
+    "tile_median": 0.14836257696151733,
+    "tile_std": 0.05098243639596959,
+    "pixel_weighted_mean": 0.15330961288817774
+   },
+   "unc_pooled_spearman": {
+    "vs_nir_abs_err": 0.009724754373011414,
+    "vs_ndvi_abs_err": 0.054478079215230485,
+    "n_pixels": 5525000,
+    "pixels_per_tile_max": 5000
+   }
+  },
+  "inference_time_per_tile": {
+   "median_s": 17.409372399997665,
+   "p90_s": 17.471177380013977,
+   "repeats": 20,
+   "warmup": 3,
+   "tile_px": [
+    512,
+    512
+   ],
+   "hardware": "NVIDIA GeForce RTX 3060 (GPU)"
+  },
+  "figure": "results/2017_nir_overflow/figures/rgb2nir_panel_diffusion.png",
+  "run_dir": "results/runs/20261220-174731-051875",
+  "dataset": "data2017_miniscale"
+ }
+}
