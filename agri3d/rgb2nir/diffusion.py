@@ -117,10 +117,11 @@ class Diffusion:
         noise = torch.randn(x0.shape, device=x0.device, generator=generator)
         return masked_mse(model(self.q_sample(x0, t, noise), t, cond), noise, mask)
 
-    def ddim_timesteps(self, steps: int) -> list[int]:
-        return sorted(
-            {int(round(x)) for x in torch.linspace(0, self.T - 1, steps).tolist()}, reverse=True
-        )
+    def ddim_timesteps(self, steps: int, t_start: int | None = None) -> list[int]:
+        top = self.T - 1 if t_start is None else t_start
+        if not 0 <= top < self.T:
+            raise ValueError(f"t_start must be in [0, {self.T - 1}]")
+        return sorted({int(round(x)) for x in torch.linspace(0, top, steps).tolist()}, reverse=True)
 
     @torch.no_grad()
     def ddim_sample(
@@ -130,12 +131,13 @@ class Diffusion:
         steps: int = 50,
         eta: float = 0.0,
         generator: torch.Generator | None = None,
+        t_start: int | None = None,
     ) -> torch.Tensor:
-        """Returns x0 in [-1, 1], shape (B, 1, H, W)."""
+        """Returns x0 in [-1, 1], shape (B, 1, H, W). t_start: first (noisiest) timestep."""
         ab = self.alpha_bar.to(cond.device)
         b, _, h, w = cond.shape
         x = torch.randn((b, 1, h, w), device=cond.device, generator=generator)
-        ts = self.ddim_timesteps(steps)
+        ts = self.ddim_timesteps(steps, t_start)
         for i, t in enumerate(ts):
             a_t = ab[t]
             a_prev = ab[ts[i + 1]] if i + 1 < len(ts) else torch.tensor(1.0, device=cond.device)

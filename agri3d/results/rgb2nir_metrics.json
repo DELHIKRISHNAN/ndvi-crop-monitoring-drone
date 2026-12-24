@@ -379,5 +379,294 @@
   },
   "figure": "results/figures/rgb2nir_panel_ref_const_train_mean.png",
   "run_dir": "results/runs/20261221-124138-100754"
+ },
+ "pix2pix": {
+  "measured": true,
+  "dataset": "data2019_miniscale",
+  "description": "pix2pix",
+  "uses_ground_truth": false,
+  "split": "test (held-out fields)",
+  "n_tiles": 3030,
+  "n_fields": 185,
+  "complete_test_set": true,
+  "training": {
+   "steps_trained": 59190,
+   "steps_planned": 59190,
+   "reduced_training": false
+  },
+  "seed": 42,
+  "metrics": {
+   "nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.0983901363316368,
+    "tile_median": 0.08449245417128992,
+    "tile_std": 0.06445155788374186,
+    "pixel_weighted_mean": 0.09832819735879332
+   },
+   "nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.11869841344277224,
+    "tile_median": 0.10667968693954014,
+    "tile_std": 0.06728482323043382,
+    "pixel_weighted_mean": 0.1184771201448166,
+    "pooled": 0.13618442126257652
+   },
+   "nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.5364023891562889,
+    "tile_median": 0.559540749729981,
+    "tile_std": 0.1552668174095767,
+    "pixel_weighted_mean": 0.5378738018362537
+   },
+   "nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 19.524377437694042,
+    "tile_median": 19.438365423122193,
+    "tile_std": 4.09069339354847,
+    "pixel_weighted_mean": 19.537914099479842
+   },
+   "ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.11433384691286716,
+    "tile_median": 0.08655645066106415,
+    "tile_std": 0.09695740630644123,
+    "pixel_weighted_mean": 0.11379489930677839
+   },
+   "ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.14108591693800804,
+    "tile_median": 0.11299179760114533,
+    "tile_std": 0.10217310520030032,
+    "pixel_weighted_mean": 0.14027531796657483,
+    "pooled": 0.1734087700873129
+   },
+   "stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.13387512025895795,
+    "tile_median": 0.07167613111988395,
+    "tile_std": 0.15869201793839374,
+    "pixel_weighted_mean": 0.1347439396457569
+   },
+   "oracle_rescaled_nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.0636182169559843,
+    "tile_median": 0.06137869064690219,
+    "tile_std": 0.028084571160542745,
+    "pixel_weighted_mean": 0.06340429813572017
+   },
+   "oracle_rescaled_nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.08217225046456351,
+    "tile_median": 0.08077427234743362,
+    "tile_std": 0.03492761974792955,
+    "pixel_weighted_mean": 0.08177024535710066
+   },
+   "oracle_rescaled_nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.5727593361059102,
+    "tile_median": 0.590187341100542,
+    "tile_std": 0.16364824788695895,
+    "pixel_weighted_mean": 0.5743277437533824
+   },
+   "oracle_rescaled_nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 22.559289253668627,
+    "tile_median": 21.854538930208758,
+    "tile_std": 4.013705211827912,
+    "pixel_weighted_mean": 22.60974006632381
+   },
+   "oracle_rescaled_ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.06557758990219008,
+    "tile_median": 0.05974355602033819,
+    "tile_std": 0.025832919806589524,
+    "pixel_weighted_mean": 0.06481738470734845
+   },
+   "oracle_rescaled_ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.08842116053149342,
+    "tile_median": 0.07909671979736244,
+    "tile_std": 0.03720379038588425,
+    "pixel_weighted_mean": 0.08732337438868827
+   },
+   "oracle_rescaled_stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.09546348933303464,
+    "tile_median": 0.048889865778048255,
+    "tile_std": 0.10208578396366821,
+    "pixel_weighted_mean": 0.0961386473548165
+   }
+  },
+  "inference_time_per_tile": {
+   "median_s": 0.011393149994546548,
+   "p90_s": 0.011941109952749685,
+   "repeats": 20,
+   "warmup": 3,
+   "tile_px": [
+    512,
+    512
+   ],
+   "hardware": "NVIDIA GeForce RTX 3060 (GPU)"
+  },
+  "figure": "results/figures/rgb2nir_panel_pix2pix.png",
+  "run_dir": "results/runs/20261221-190417-006833"
+ },
+ "diffusion": {
+  "measured": true,
+  "dataset": "data2019_miniscale",
+  "description": "diffusion",
+  "uses_ground_truth": false,
+  "split": "test (held-out fields)",
+  "n_tiles": 3030,
+  "n_fields": 185,
+  "complete_test_set": true,
+  "training": {
+   "steps_trained": 40000,
+   "steps_planned": 40000,
+   "reduced_training": false
+  },
+  "seed": 42,
+  "metrics": {
+   "nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.15738564940833621,
+    "tile_median": 0.1294283510797537,
+    "tile_std": 0.096339344523394,
+    "pixel_weighted_mean": 0.15652534587645028
+   },
+   "nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.17147539939841486,
+    "tile_median": 0.1464608772605694,
+    "tile_std": 0.09182867946611416,
+    "pixel_weighted_mean": 0.1704243691275399,
+    "pooled": 0.1938000343784148
+   },
+   "nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.5883895596705971,
+    "tile_median": 0.6181302267860971,
+    "tile_std": 0.17779650212859213,
+    "pixel_weighted_mean": 0.5896435605741248
+   },
+   "nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 16.526975485806886,
+    "tile_median": 16.685567786636298,
+    "tile_std": 4.624485495380837,
+    "pixel_weighted_mean": 16.602948951025553
+   },
+   "ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.17263430107350003,
+    "tile_median": 0.11960046129734493,
+    "tile_std": 0.14359657525883796,
+    "pixel_weighted_mean": 0.17088780933190284
+   },
+   "ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.19344984930764858,
+    "tile_median": 0.14959766877768266,
+    "tile_std": 0.14355423033797118,
+    "pixel_weighted_mean": 0.1911481432382829,
+    "pooled": 0.23857819898768007
+   },
+   "stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.24267671408353148,
+    "tile_median": 0.1639575958251953,
+    "tile_std": 0.26698033010458305,
+    "pixel_weighted_mean": 0.24418096412522586
+   },
+   "oracle_rescaled_nir_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.05904936512402696,
+    "tile_median": 0.05385998926928787,
+    "tile_std": 0.03202549403793697,
+    "pixel_weighted_mean": 0.05832212155075564
+   },
+   "oracle_rescaled_nir_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.07677333904432823,
+    "tile_median": 0.07004386460516135,
+    "tile_std": 0.04027283202774371,
+    "pixel_weighted_mean": 0.07574188226269714
+   },
+   "oracle_rescaled_nir_ssim": {
+    "n_non_finite": 0,
+    "tile_mean": 0.660800086233425,
+    "tile_median": 0.7082135608377125,
+    "tile_std": 0.19946595995915495,
+    "pixel_weighted_mean": 0.661989484552937
+   },
+   "oracle_rescaled_nir_psnr": {
+    "n_non_finite": 0,
+    "tile_mean": 23.448581107662623,
+    "tile_median": 23.09260008922427,
+    "tile_std": 4.575877689931017,
+    "pixel_weighted_mean": 23.54321519433929
+   },
+   "oracle_rescaled_ndvi_mae": {
+    "n_non_finite": 0,
+    "tile_mean": 0.06437907155876682,
+    "tile_median": 0.053860569041948206,
+    "tile_std": 0.037126560626724106,
+    "pixel_weighted_mean": 0.06289961888549943
+   },
+   "oracle_rescaled_ndvi_rmse": {
+    "n_non_finite": 0,
+    "tile_mean": 0.09097456528515806,
+    "tile_median": 0.07512217534332238,
+    "tile_std": 0.0553370154799051,
+    "pixel_weighted_mean": 0.08862756232351772
+   },
+   "oracle_rescaled_stress_flip_share": {
+    "n_non_finite": 0,
+    "tile_mean": 0.0871780708222267,
+    "tile_median": 0.04676015559708718,
+    "tile_std": 0.09467530714560247,
+    "pixel_weighted_mean": 0.08718618495049411
+   },
+   "unc_spearman_vs_nir_abs_err": {
+    "n_non_finite": 0,
+    "tile_mean": 0.04538916373681479,
+    "tile_median": 0.029190545733927813,
+    "tile_std": 0.1963176388796274,
+    "pixel_weighted_mean": 0.04650739380942947
+   },
+   "unc_spearman_vs_ndvi_abs_err": {
+    "n_non_finite": 0,
+    "tile_mean": -0.008223617149149591,
+    "tile_median": -0.014031423946605021,
+    "tile_std": 0.2172430966292207,
+    "pixel_weighted_mean": -0.005612686463126969
+   },
+   "unc_mean_std": {
+    "n_non_finite": 0,
+    "tile_mean": 0.0706269493689238,
+    "tile_median": 0.06958702951669693,
+    "tile_std": 0.02307033004715091,
+    "pixel_weighted_mean": 0.07035902885558454
+   },
+   "unc_pooled_spearman": {
+    "vs_nir_abs_err": 0.05441372780217444,
+    "vs_ndvi_abs_err": 0.02909437771112286,
+    "n_pixels": 15146052,
+    "pixels_per_tile_max": 5000
+   }
+  },
+  "inference_time_per_tile": {
+   "median_s": 17.064350650005508,
+   "p90_s": 17.07644297996303,
+   "repeats": 20,
+   "warmup": 3,
+   "tile_px": [
+    512,
+    512
+   ],
+   "hardware": "NVIDIA GeForce RTX 3060 (GPU)"
+  },
+  "figure": "results/figures/rgb2nir_panel_diffusion.png",
+  "run_dir": "results/runs/20261222-091818-899702"
  }
 }

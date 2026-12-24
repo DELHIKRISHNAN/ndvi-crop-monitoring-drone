@@ -6,7 +6,7 @@ Results are merged into results/rgb2nir_metrics.json under the model's key.
 
 Every model also gets "oracle_rescaled" metrics: its prediction affinely rescaled to the real
 NIR's per-tile mean/std. That uses the ground truth, so it is an upper bound that shows how
-much error is due to the per-field intensity stretch (see results/agvision_band_stats.json).
+much error is due to getting the overall brightness and contrast of a tile wrong.
 """
 
 from __future__ import annotations
