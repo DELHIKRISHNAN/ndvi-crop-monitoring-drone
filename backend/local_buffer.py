@@ -161,6 +161,20 @@ class LocalBuffer:
 # ---------------------------------------------------------------------------
 
 
+# Local column -> name in the backend's ReadingCreate schema. Unknown names are silently ignored
+# by the API, so a mismatch here loses data (and stress alerts) without any error.
+_API_FIELD_NAMES = {"stress_zones": "stress_zones_json", "frame_path": "frame_url"}
+
+
+def to_api_payload(row: dict[str, Any]) -> dict[str, Any]:
+    """Convert a buffered row into the body the backend expects."""
+    return {
+        _API_FIELD_NAMES.get(key, key): value
+        for key, value in row.items()
+        if key not in ("id", "synced")
+    }
+
+
 class SyncWorker:
     """Pushes un-synced readings to the remote backend.
 
@@ -211,7 +225,7 @@ class SyncWorker:
                 if rows:
                     resp = requests.post(
                         self._url,
-                        json=rows,
+                        json=[to_api_payload(r) for r in rows],
                         timeout=10,
                         headers={"X-API-Key": self._get_api_key()},
                     )

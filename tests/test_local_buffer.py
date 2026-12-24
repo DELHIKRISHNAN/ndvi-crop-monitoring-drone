@@ -5,6 +5,7 @@ Tests for backend/local_buffer.py
 
 import time
 
+import numpy as np
 import pytest
 
 from backend.local_buffer import LocalBuffer
@@ -71,8 +72,8 @@ class TestLocalBuffer:
 
 
 class TestSyncWorker:
-    def test_default_url_accepts_buffered_rows(self, buffer, monkeypatch):
-        """The worker's real request must be accepted by the real API at its default URL."""
+    def test_buffered_rows_reach_api_and_create_alerts(self, buffer, monkeypatch):
+        """The worker's real request must be accepted, stored in full, and raise an alert."""
         import requests
         from fastapi.testclient import TestClient
         from sqlmodel import Session, SQLModel, create_engine
@@ -81,6 +82,7 @@ class TestSyncWorker:
         from backend.database import get_session
         from backend.local_buffer import SyncWorker
         from backend.main import API_KEY, app
+        from vision.classify import detect_stress_zones
 
         engine = create_engine(
             "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
@@ -93,7 +95,24 @@ class TestSyncWorker:
 
         monkeypatch.setitem(app.dependency_overrides, get_session, memory_session)
         monkeypatch.setenv("NDVI_API_KEY", API_KEY)
-        buffer.insert_reading({"lat": 29.0, "lon": 76.0, "ndvi_mean": 0.6, "timestamp": 1.0})
+        # a real detection, so the zone label is the one the drone actually sends
+        zone = detect_stress_zones(np.full((60, 60), 0.05, dtype=np.float32))[0]
+        buffer.insert_reading(
+            {
+                "lat": 29.0,
+                "lon": 76.0,
+                "ndvi_mean": 0.05,
+                "stress_zones": [
+                    {
+                        "label": zone.label,
+                        "area_pixels": zone.area_pixels,
+                        "mean_ndvi": zone.mean_ndvi,
+                    }
+                ],
+                "frame_path": "frames/a.png",
+                "timestamp": 1.0,
+            }
+        )
         buffer.insert_reading({"lat": 29.0, "lon": 76.1, "soil_moisture": 30.0, "timestamp": 2.0})
         worker = SyncWorker(buffer)
         codes = []
@@ -110,6 +129,10 @@ class TestSyncWorker:
             monkeypatch.setattr("time.sleep", lambda _: setattr(worker, "_running", False))
             worker._running = True
             worker._loop()
+            alerts = client.get("/api/alerts").json()
+            readings = client.get("/api/readings").json()
 
         assert codes == [201]
         assert buffer.pending_count == 0
+        assert [(a["severity"], a["lat"]) for a in alerts] == [("severe", 29.0)]
+        assert sorted(r["frame_url"] or "" for r in readings) == ["", "frames/a.png"]
