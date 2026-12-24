@@ -169,7 +169,7 @@ class SyncWorker:
     buffer : LocalBuffer
         Local SQLite buffer instance.
     backend_url : str
-        Full URL to the POST /api/readings endpoint.
+        Full URL to the POST /api/readings/batch endpoint (rows are sent as a list).
     interval : float
         Seconds between sync attempts.
     """
@@ -177,7 +177,7 @@ class SyncWorker:
     def __init__(
         self,
         buffer: LocalBuffer,
-        backend_url: str = "http://localhost:8000/api/readings",
+        backend_url: str = "http://localhost:8000/api/readings/batch",
         interval: float = 10.0,
     ):
         self._buffer = buffer

@@ -25,7 +25,7 @@ function NDVIMap({ readings, activeTab }) {
         validReadings.reduce((s, r) => s + r.lat, 0) / validReadings.length,
         validReadings.reduce((s, r) => s + r.lon, 0) / validReadings.length,
       ]
-    : [28.6139, 77.2090]
+    : [29.1029, 76.0500]
 
   return (
     <div style={{ position: 'relative', height: '100%' }}>
@@ -36,8 +36,8 @@ function NDVIMap({ readings, activeTab }) {
         zoomControl={false}
       >
         <TileLayer
-          attribution='&copy; <a href="https://carto.com">CARTO</a>'
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
         {validReadings.map((reading) => {

@@ -68,3 +68,48 @@ class TestLocalBuffer:
         buffer.insert_reading(data)
         rows = buffer.get_all_readings()
         assert '"severe_stress"' in rows[0]["stress_zones"]
+
+
+class TestSyncWorker:
+    def test_default_url_accepts_buffered_rows(self, buffer, monkeypatch):
+        """The worker's real request must be accepted by the real API at its default URL."""
+        import requests
+        from fastapi.testclient import TestClient
+        from sqlmodel import Session, SQLModel, create_engine
+        from sqlmodel.pool import StaticPool
+
+        from backend.database import get_session
+        from backend.local_buffer import SyncWorker
+        from backend.main import API_KEY, app
+
+        engine = create_engine(
+            "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+        )
+        SQLModel.metadata.create_all(engine)
+
+        def memory_session():
+            with Session(engine) as session:
+                yield session
+
+        monkeypatch.setitem(app.dependency_overrides, get_session, memory_session)
+        monkeypatch.setenv("NDVI_API_KEY", API_KEY)
+        buffer.insert_reading({"lat": 29.0, "lon": 76.0, "ndvi_mean": 0.6, "timestamp": 1.0})
+        buffer.insert_reading({"lat": 29.0, "lon": 76.1, "soil_moisture": 30.0, "timestamp": 2.0})
+        worker = SyncWorker(buffer)
+        codes = []
+
+        with TestClient(app) as client:
+
+            def post(url, json, timeout, headers):
+                response = client.post(url, json=json, headers=headers)
+                codes.append(response.status_code)
+                return response
+
+            monkeypatch.setattr(requests, "post", post)
+            # run exactly one pass of the loop
+            monkeypatch.setattr("time.sleep", lambda _: setattr(worker, "_running", False))
+            worker._running = True
+            worker._loop()
+
+        assert codes == [201]
+        assert buffer.pending_count == 0

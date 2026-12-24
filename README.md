@@ -14,6 +14,15 @@ Built around a Pixhawk Cube Orange flight controller, Raspberry Pi 5 companion c
 
 
 
+### Dashboard
+
+These screenshots show the dashboard's built-in **Demo Mode**. The readings, alerts and location are
+made-up sample data, not measurements from a flight.
+
+![Dashboard with the NDVI map, in Demo Mode](./img/dashboard_ndvi_map.png)
+
+![Dashboard with the soil moisture map, in Demo Mode](./img/dashboard_soil_map.png)
+
 ## Research: Can Ordinary RGB Photos Replace a NIR Camera?
 
 The [`agri3d`](agri3d/README.md) module tests whether NDVI can be estimated without a near-infrared
@@ -151,7 +160,7 @@ Open `dashboard/vite.config.js` and change `target: 'http://localhost:8000'` to 
 
 To generate test data without flying the drone, run the mission orchestrator in simulation mode in a new terminal:
 ```bash
-python -m main --simulate --backend-url http://127.0.0.1:8080/api/readings
+python -m main --simulate --backend-url http://127.0.0.1:8080/api/readings/batch
 ```
 This will generate simulated GPS coordinates, plant health data, and soil metrics, pushing them locally to your running backend.
 
@@ -221,6 +230,7 @@ Thresholds are configurable per field and growing season — see `vision/classif
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | `POST` | `/api/readings` | Push new NDVI + soil data |
+| `POST` | `/api/readings/batch` | Push a list of readings (used by the drone sync) |
 | `GET` | `/api/readings` | List recent readings |
 | `POST` | `/api/fields` | Create a monitored field |
 | `GET` | `/api/fields/{id}/ndvi` | NDVI map data for a field |

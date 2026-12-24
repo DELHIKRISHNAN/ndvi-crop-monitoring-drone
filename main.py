@@ -42,7 +42,9 @@ def parse_args():
         "--soil-interval", type=float, default=5.0, help="Seconds between soil sensor polls"
     )
     parser.add_argument(
-        "--backend-url", default="http://localhost:8000/api/readings", help="Backend sync endpoint"
+        "--backend-url",
+        default="http://localhost:8000/api/readings/batch",
+        help="Backend sync endpoint",
     )
     return parser.parse_args()
 
