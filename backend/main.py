@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -103,7 +103,7 @@ def create_reading(
     """Accept a new geotagged reading from the drone."""
     reading = Reading(**payload.dict())
     if reading.timestamp is None:
-        reading.timestamp = datetime.utcnow()
+        reading.timestamp = datetime.now(timezone.utc)
     session.add(reading)
     session.commit()
     session.refresh(reading)
@@ -130,7 +130,7 @@ def create_readings_batch(
     for payload in payloads:
         reading = Reading(**payload.dict())
         if reading.timestamp is None:
-            reading.timestamp = datetime.utcnow()
+            reading.timestamp = datetime.now(timezone.utc)
         session.add(reading)
         session.commit()
         session.refresh(reading)

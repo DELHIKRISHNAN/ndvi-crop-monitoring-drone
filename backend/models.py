@@ -6,7 +6,7 @@ Uses SQLModel (Pydantic + SQLAlchemy fusion) for type-safe ORM access
 that also serves as the FastAPI response schema.
 """
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 from sqlmodel import Field, Relationship, SQLModel
 
@@ -26,7 +26,7 @@ class Field_area(SQLModel, table=True):
     lat_center: float = 0.0
     lon_center: float = 0.0
     area_hectares: float = 0.0
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
     # Relationships
     readings: list["Reading"] = Relationship(back_populates="field")
@@ -60,7 +60,7 @@ class Reading(SQLModel, table=True):
     # Metadata
     stress_zones_json: str | None = None  # JSON blob
     frame_url: str | None = None  # URL / path to false-color image
-    timestamp: datetime = Field(default_factory=datetime.utcnow, index=True)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), index=True)
 
     # Relationships
     field: Field_area | None = Relationship(back_populates="readings")
@@ -81,7 +81,7 @@ class Alert(SQLModel, table=True):
     lon: float = 0.0
     ndvi_value: float | None = None
     acknowledged: bool = False
-    created_at: datetime = Field(default_factory=datetime.utcnow, index=True)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), index=True)
 
 
 # ---------------------------------------------------------------------------
