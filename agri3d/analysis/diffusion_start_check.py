@@ -5,6 +5,7 @@ With the cosine schedule almost no signal is left at t = T-1, and the first step
 that signal. This compares start timesteps on VALIDATION tiles only, with the same noise, one
 sample and a centre crop, so it can guide the choice of start without touching the test set.
 Writes results/diffusion_start_check.json.
+--from-run <results/runs/...> rebuilds that summary from a finished run without sampling again.
 """
 
 from __future__ import annotations
@@ -15,7 +16,8 @@ from pathlib import Path
 
 import numpy as np
 
-from agri3d.config import CONFIG, RESULTS_DIR
+from agri3d.analysis.compare_models import field_bootstrap
+from agri3d.config import AGRI3D_DIR, CONFIG, RESULTS_DIR
 from agri3d.data.split import field_id
 from agri3d.rgb2nir.datasets import Tile, load_tile
 from agri3d.rgb2nir.metrics import mae, ndvi
@@ -51,6 +53,51 @@ def pick_tiles(tiles: list[str], n: int, seed: int) -> list[str]:
     return [str(rng.choice(sorted(by_field[f]))) for f in fields]
 
 
+def summarise(rows: dict[str, list[dict]], seed: int, n_boot: int = 10_000) -> dict:
+    """Means per start step, plus paired differences from the first start step listed."""
+    base = next(iter(rows.values()))
+    fields = np.array([field_id(r["tile"]) for r in base])
+    keys = ("nir_bias", "nir_mae", "nir_mae_offset_removed", "ndvi_mae")
+    out = {}
+    for s, v in rows.items():
+        out[s] = {
+            "share_too_bright": float(np.mean([r["nir_bias"] > 0 for r in v])),
+            "mean_abs_nir_bias": float(np.mean([abs(r["nir_bias"]) for r in v])),
+            **{k: float(np.mean([r[k] for r in v])) for k in keys},
+        }
+        if v is not base:
+            out[s]["change_from_first_start"] = {
+                k: field_bootstrap(
+                    np.array([x[k] - y[k] for x, y in zip(v, base, strict=True)]),
+                    fields,
+                    n_boot,
+                    seed,
+                )
+                for k in ("nir_mae", "ndvi_mae")
+            }
+    return out
+
+
+def write_summary(rows: dict[str, list[dict]], seed: int, run_dir: Path) -> dict:
+    from agri3d.rgb2nir.diffusion import cosine_alpha_bar
+
+    ab = cosine_alpha_bar(CONFIG.diffusion.train_timesteps)
+    summary = summarise(rows, seed)
+    out = {
+        "measured": True,
+        "dataset": CONFIG.data.dataset,
+        "split": "validation fields, one tile per field",
+        "crop_px": CONFIG.diffusion.crop,
+        "samples_per_tile": 1,
+        "n_tiles": len(next(iter(rows.values()))),
+        "seed": seed,
+        "by_start_timestep": {s: {"alpha_bar": float(ab[int(s)]), **v} for s, v in summary.items()},
+        "run_dir": run_dir.resolve().relative_to(AGRI3D_DIR).as_posix(),
+    }
+    OUT.write_text(json.dumps(out, indent=1))
+    return out
+
+
 def main() -> None:
     import torch
 
@@ -64,8 +111,13 @@ def main() -> None:
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--n-tiles", type=int, default=24)
     ap.add_argument("--starts", type=int, nargs="+", default=[999, 979, 939, 899])
+    ap.add_argument("--from-run", type=Path, default=None)
     a = ap.parse_args()
     set_seed(a.seed)
+    if a.from_run:
+        saved = json.loads((a.from_run / "per_tile.json").read_text())
+        print(json.dumps(write_summary(saved, a.seed, a.from_run)["by_start_timestep"], indent=1))
+        return
     run_dir = save_run_config(
         "analysis/diffusion_start_check.py",
         CONFIG.to_dict(),
@@ -87,26 +139,7 @@ def main() -> None:
             rows[s].append({"tile": name, **brightness_row(pred, t)})
         print(name, {s: round(rows[s][-1]["nir_bias"], 3) for s in a.starts}, flush=True)
     (run_dir / "per_tile.json").write_text(json.dumps(rows))
-    keys = ("nir_bias", "nir_mae", "nir_mae_offset_removed", "ndvi_mae")
-    out = {
-        "measured": True,
-        "dataset": CONFIG.data.dataset,
-        "split": "validation fields, one tile per field",
-        "crop_px": cfg.crop,
-        "samples_per_tile": 1,
-        "n_tiles": len(rows[a.starts[0]]),
-        "seed": a.seed,
-        "by_start_timestep": {
-            str(s): {
-                "alpha_bar": float(diff.alpha_bar[s]),
-                "share_too_bright": float(np.mean([r["nir_bias"] > 0 for r in v])),
-                **{k: float(np.mean([r[k] for r in v])) for k in keys},
-            }
-            for s, v in rows.items()
-        },
-        "run_dir": run_dir.relative_to(RESULTS_DIR.parent).as_posix(),
-    }
-    OUT.write_text(json.dumps(out, indent=1))
+    out = write_summary({str(k): v for k, v in rows.items()}, a.seed, run_dir)
     print(json.dumps(out["by_start_timestep"], indent=1))
 
 

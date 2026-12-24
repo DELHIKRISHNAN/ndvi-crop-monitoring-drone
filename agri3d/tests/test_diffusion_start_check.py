@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import torch
 
-from agri3d.analysis.diffusion_start_check import brightness_row, centre_crop, pick_tiles
+from agri3d.analysis.diffusion_start_check import brightness_row, centre_crop, pick_tiles, summarise
 from agri3d.rgb2nir.datasets import Tile
 from agri3d.rgb2nir.diffusion import Diffusion
 
@@ -48,3 +48,17 @@ def test_default_start_is_unchanged():
         for s in (None, 999)
     )
     assert torch.equal(a, b)
+
+
+def test_summarise_pairs_against_first_start():
+    def rows(e):
+        keys = ("nir_mae", "nir_mae_offset_removed", "ndvi_mae")
+        return [
+            {"tile": f"F{i}_0", "nir_bias": e * (-1) ** i, **dict.fromkeys(keys, e)}
+            for i in range(4)
+        ]
+
+    s = summarise({"999": rows(0.3), "939": rows(0.1)}, seed=0, n_boot=50)
+    assert "change_from_first_start" not in s["999"]
+    assert s["939"]["change_from_first_start"]["nir_mae"]["ci_high"] == pytest.approx(-0.2)
+    assert s["999"]["mean_abs_nir_bias"] == pytest.approx(0.3) and s["999"]["nir_bias"] == 0

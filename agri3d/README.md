@@ -115,10 +115,23 @@ unrelated to the error here, so **the uncertainty map must not be used as a conf
 Diffusion often gets the overall brightness of a tile wrong. One suspect is our sampler: at the
 noisiest step almost no signal is left, and the first step divides by it (Lin et al. 2024 describe
 the related schedule problem). The check compares later start steps on validation tiles only. The
-test results above use the original start step.
+test results above use the original start step (the first row).
+
+- **Partly confirmed.** Starting later lowers the NIR error on average, so the first step does
+  contribute. The NDVI gain is not clear on this small sample.
+- **It is not the main cause.** Large brightness errors remain at every start step, in both
+  directions. Part of the level may not be recoverable from RGB at all (see Limitations).
+- A later start has not been run on the test set, so it is not claimed as an improvement there.
 
 <!-- start:begin -->
-Not measured yet.
+| Start step | Signal left | Brightness error (absolute) | Tiles too bright | NIR MAE | Change, 95% interval | NDVI MAE | Change, 95% interval |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 999 | 2.4e-09 | 0.204 | 50% | 0.231 | - | 0.279 | - |
+| 979 | 0.00097 | 0.175 | 54% | 0.194 | [-0.065, -0.010] | 0.242 | [-0.087, +0.009] |
+| 939 | 0.0087 | 0.165 | 54% | 0.185 | [-0.088, -0.007] | 0.234 | [-0.110, +0.015] |
+| 899 | 0.024 | 0.164 | 54% | 0.187 | [-0.088, -0.002] | 0.237 | [-0.111, +0.020] |
+
+24 validation tiles, one per field, 1 sample each.
 <!-- start:end -->
 
 ### Speed
@@ -230,6 +243,7 @@ between hardware and library versions.
 
 ## Not measured yet
 
+- Diffusion with a later start step on the full test set
 - Performance on our own registered RGB/NIR image pairs (Phase 2)
 - Variation between training seeds
 - The Colab notebook, end to end

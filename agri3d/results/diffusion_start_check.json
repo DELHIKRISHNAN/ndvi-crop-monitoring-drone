@@ -1,0 +1,84 @@
+{
+ "measured": true,
+ "dataset": "data2019_miniscale",
+ "split": "validation fields, one tile per field",
+ "crop_px": 256,
+ "samples_per_tile": 1,
+ "n_tiles": 24,
+ "seed": 42,
+ "by_start_timestep": {
+  "999": {
+   "alpha_bar": 2.428766965323348e-09,
+   "share_too_bright": 0.5,
+   "mean_abs_nir_bias": 0.20415353297721595,
+   "nir_bias": 0.07118392654228956,
+   "nir_mae": 0.23099583873095222,
+   "nir_mae_offset_removed": 0.0890514144481196,
+   "ndvi_mae": 0.2793627474890123
+  },
+  "979": {
+   "alpha_bar": 0.0009711930179037154,
+   "share_too_bright": 0.5416666666666666,
+   "mean_abs_nir_bias": 0.17473981428580979,
+   "nir_bias": 0.07026351747723918,
+   "nir_mae": 0.19402402163363044,
+   "nir_mae_offset_removed": 0.07688973334310867,
+   "ndvi_mae": 0.24233682425519296,
+   "change_from_first_start": {
+    "nir_mae": {
+     "mean_difference": -0.036971817097321794,
+     "ci_low": -0.06512312742150707,
+     "ci_high": -0.010427237472682812
+    },
+    "ndvi_mae": {
+     "mean_difference": -0.037025923233819355,
+     "ci_low": -0.08705079804986496,
+     "ci_high": 0.009349127650670214
+    }
+   }
+  },
+  "939": {
+   "alpha_bar": 0.008718118071556091,
+   "share_too_bright": 0.5416666666666666,
+   "mean_abs_nir_bias": 0.16487886539349952,
+   "nir_bias": 0.05998887401074171,
+   "nir_mae": 0.18472792469103785,
+   "nir_mae_offset_removed": 0.0804343508728816,
+   "ndvi_mae": 0.23425359828590575,
+   "change_from_first_start": {
+    "nir_mae": {
+     "mean_difference": -0.04626791403991439,
+     "ci_low": -0.08783828554048793,
+     "ci_high": -0.0074175735138877355
+    },
+    "ndvi_mae": {
+     "mean_difference": -0.045109149203106526,
+     "ci_low": -0.11016828844301566,
+     "ci_high": 0.014727990683299693
+    }
+   }
+  },
+  "899": {
+   "alpha_bar": 0.024091724306344986,
+   "share_too_bright": 0.5416666666666666,
+   "mean_abs_nir_bias": 0.16360731904084483,
+   "nir_bias": 0.058764994299660124,
+   "nir_mae": 0.1873703635659633,
+   "nir_mae_offset_removed": 0.08930144824224295,
+   "ndvi_mae": 0.2365313342657048,
+   "change_from_first_start": {
+    "nir_mae": {
+     "mean_difference": -0.043625475164988936,
+     "ci_low": -0.08846135109624653,
+     "ci_high": -0.0018722262602479166
+    },
+    "ndvi_mae": {
+     "mean_difference": -0.0428314132233075,
+     "ci_low": -0.11126545039393153,
+     "ci_high": 0.01963927633008467
+    }
+   }
+  }
+ },
+ "run_dir": "results/runs/20261224-153854-061686"
+}

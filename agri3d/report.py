@@ -109,21 +109,19 @@ def start_table() -> str:
     if not (RESULTS_DIR / "diffusion_start_check.json").exists():
         return "Not measured yet."
     c = _load("diffusion_start_check.json")
-    rows = [
-        [
-            t,
-            f"{v['alpha_bar']:.2g}",
-            f"{v['nir_bias']:+.3f}",
-            f"{v['share_too_bright']:.0%}",
-            f"{v['nir_mae']:.3f}",
-            f"{v['nir_mae_offset_removed']:.3f}",
-            f"{v['ndvi_mae']:.3f}",
-        ]
-        for t, v in c["by_start_timestep"].items()
-    ]
-    head = ["Start step", "Signal left", "Mean NIR bias", "Tiles too bright", "NIR MAE"]
+    rows = []
+    for t, v in c["by_start_timestep"].items():
+        row = [t, f"{v['alpha_bar']:.2g}", f"{v['mean_abs_nir_bias']:.3f}"]
+        row += [f"{v['share_too_bright']:.0%}"]
+        for k in ("nir_mae", "ndvi_mae"):
+            d = v.get("change_from_first_start", {}).get(k)
+            row.append(f"{v[k]:.3f}")
+            row.append(f"[{d['ci_low']:+.3f}, {d['ci_high']:+.3f}]" if d else "-")
+        rows.append(row)
+    head = ["Start step", "Signal left", "Brightness error (absolute)", "Tiles too bright"]
+    head += ["NIR MAE", "Change, 95% interval", "NDVI MAE", "Change, 95% interval"]
     note = f"{c['n_tiles']} validation tiles, one per field, {c['samples_per_tile']} sample each."
-    return table([*head, "NIR MAE, offset removed", "NDVI MAE"], rows) + "\n\n" + note
+    return table(head, rows) + "\n\n" + note
 
 
 def manifest_table() -> str:
