@@ -29,6 +29,8 @@ flowchart LR
 
 ### Results on unseen fields
 
+![NDVI error and stress class changes for each model](../img/agri3d_model_comparison.png)
+
 Mean over test tiles. Lower is better, except for SSIM and PSNR. "Class change" is the share of
 pixels whose three-level stress label changes when predicted NIR replaces real NIR.
 
@@ -217,6 +219,7 @@ python -m agri3d.evaluate_rgb2nir --model diffusion --seed 42 --device cuda
 
 python -m agri3d.analysis.compare_models --seed 42
 python -m agri3d.analysis.diffusion_start_check --seed 42
+python -m agri3d.analysis.plot_comparison --seed 42
 python -m agri3d.report
 python -m pytest agri3d/tests
 ```

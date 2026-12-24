@@ -1,7 +1,7 @@
-"""Fill the generated tables in agri3d/README.md from results/*.json (no hand-typed numbers).
+"""Fill the generated tables in both READMEs from results/*.json (no hand-typed numbers).
 
 python -m agri3d.report           rewrite the tables
-python -m agri3d.report --check   exit 1 if the README does not match the results files
+python -m agri3d.report --check   exit 1 if a README does not match the results files
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from pathlib import Path
 from agri3d.config import AGRI3D_DIR, CONFIG, RESULTS_DIR
 
 README = AGRI3D_DIR / "README.md"
+ROOT_README = AGRI3D_DIR.parent / "README.md"
 NAMES = {
     "ref_const_train_mean": "Flat guess (training mean)",
     "baseline": "Per-pixel baseline",
@@ -68,6 +69,19 @@ def metrics_table() -> str:
         )
     head = ["Model", "NDVI MAE", "NDVI RMSE", "Class change", "NIR MAE", "NIR RMSE"]
     return table([*head, "NIR SSIM", "NIR PSNR (dB)", "NDVI MAE, brightness-matched"], rows)
+
+
+def summary_table() -> str:
+    res = _load("rgb2nir_metrics.json")
+    rows = []
+    for m in ("ref_const_train_mean", "baseline", "pix2pix", "diffusion"):
+        x = {k: v.get("tile_mean") for k, v in res[m]["metrics"].items()}
+        flips = f"{x['stress_flip_share']:.1%}"
+        rows.append([NAMES[m], f"{x['ndvi_mae']:.3f}", flips, f"{x['nir_ssim']:.3f}"])
+    r = res["baseline"]
+    note = f"Mean over {r['n_tiles']:,} test tiles from {r['n_fields']} fields."
+    head = ["Model", "NDVI error (MAE)", "Pixels changing stress class", "NIR structure (SSIM)"]
+    return table(head, rows) + "\n\n" + note
 
 
 def timing_table() -> str:
@@ -156,6 +170,7 @@ BLOCKS = {
     "uncertainty": uncertainty_table,
     "start": start_table,
 }
+FILES = {README: BLOCKS, ROOT_README: {"summary": summary_table}}
 
 
 def fill(text: str, blocks: dict[str, str]) -> str:
@@ -173,11 +188,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    old = README.read_text(encoding="utf-8")
-    new = fill(old, {k: f() for k, f in BLOCKS.items()})
-    if a.check:
-        raise SystemExit("README tables are out of date" if new != old else 0)
-    README.write_text(new, encoding="utf-8")
+    for path, blocks in FILES.items():
+        old = path.read_text(encoding="utf-8")
+        new = fill(old, {k: f() for k, f in blocks.items()})
+        if not a.check:
+            path.write_text(new, encoding="utf-8")
+        elif new != old:
+            raise SystemExit(f"{path} tables are out of date")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 import pytest
 
-from agri3d.report import BLOCKS, README, fill, table
+from agri3d.report import FILES, fill, table
 
 
 def test_table():
@@ -18,6 +18,7 @@ def test_fill_requires_block():
         fill("no markers", {"m": "x"})
 
 
-def test_readme_matches_results_files():
-    text = README.read_text(encoding="utf-8")
-    assert fill(text, {k: f() for k, f in BLOCKS.items()}) == text
+@pytest.mark.parametrize("path", list(FILES), ids=["agri3d", "root"])
+def test_readme_matches_results_files(path):
+    text = path.read_text(encoding="utf-8")
+    assert fill(text, {k: f() for k, f in FILES[path].items()}) == text

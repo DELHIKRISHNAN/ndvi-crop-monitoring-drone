@@ -14,6 +14,35 @@ Built around a Pixhawk Cube Orange flight controller, Raspberry Pi 5 companion c
 
 
 
+## Research: Can Ordinary RGB Photos Replace a NIR Camera?
+
+The [`agri3d`](agri3d/README.md) module tests whether NDVI can be estimated without a near-infrared
+camera, by predicting NIR from RGB with three models: a simple per-pixel baseline, pix2pix and a
+conditional diffusion model. They were tested on fields not used in training, from the public
+Agriculture-Vision dataset.
+
+![NDVI error and stress class changes for each model](./img/agri3d_model_comparison.png)
+
+<!-- summary:begin -->
+| Model | NDVI error (MAE) | Pixels changing stress class | NIR structure (SSIM) |
+| --- | --- | --- | --- |
+| Flat guess (training mean) | 0.168 | 25.5% | 0.328 |
+| Per-pixel baseline | 0.100 | 11.8% | 0.549 |
+| pix2pix | 0.114 | 13.4% | 0.536 |
+| Diffusion | 0.173 | 24.3% | 0.588 |
+
+Mean over 3,030 test tiles from 185 fields.
+<!-- summary:end -->
+
+- The simple baseline and pix2pix clearly beat a flat guess. pix2pix does not improve on the
+  baseline's NDVI error.
+- Diffusion reproduces the pattern within a field best, but gets overall brightness wrong, so its
+  NDVI error is no better than a flat guess.
+- **Not yet tested on images from this drone.** The dataset gives a relative NDVI only.
+
+See the [full results, confidence intervals and limitations](agri3d/README.md). Sample images are
+not shown because the dataset licence forbids sharing them.
+
 ## System Architecture
 
 ```
@@ -72,7 +101,8 @@ ndvi-drone/
 │   ├── closed_loop.py           # Core logic (Simulation)
 │   └── hardware_closed_loop.py  # Production hardware loop (PCA9685, IMU, Pygame)
 │
-├── dashboard/                   # React frontend (see dashboard/README.md)
+├── agri3d/                      # Research: NIR estimation from RGB (see agri3d/README.md)
+├── dashboard/                   # React frontend (Vite)
 ├── tests/                       # pytest test suite
 ├── .github/workflows/test.yml   # CI pipeline
 ├── main.py                      # Mission orchestrator
@@ -183,7 +213,7 @@ Thresholds are configurable per field and growing season — see `vision/classif
 | Humidity | SHT31 (I2C) |
 | Servo driver | PCA9685 (I2C) |
 
-[Watch the robot in action](./img/workingvdo.mp4)
+[Watch the robot in action](./img/workingvdo.gif)
 
 
 ## API Endpoints
