@@ -93,6 +93,54 @@ class TimingConfig:
 
 
 @dataclass(frozen=True)
+class RegistrationConfig:
+    """RGB-to-NIR alignment (Phase 2). All values are ours."""
+
+    n_features: int = 4000
+    ratio_test: float = 0.85  # looser than usual: RGB and NIR descriptors differ
+    ransac_px: float = 3.0
+    min_inliers: int = 10
+    pyramid: tuple[int, ...] = (8, 4, 2, 1)
+    ecc_iterations: int = 100
+    ecc_eps: float = 1e-5
+    mi_bins: int = 32
+    search_px: int = 48  # coarse shift search radius for ecc and mi, full-resolution pixels
+    max_corner_shift: float = 0.25  # reject larger corner moves (share of image width)
+    success_px: float = 2.0  # a pair succeeds when its median marker error is below this
+    marker_grid: int = 7  # known points per side
+    edge_px: int = 3  # half-width of the "plant edge" band
+
+
+@dataclass(frozen=True)
+class SyntheticConfig:
+    """Simulated two-camera rig over a row crop. Plausible values, not our measured rig."""
+
+    width: int = 640
+    height: int = 480
+    rgb_fx: float = 500.0
+    nir_fx: float = 512.0
+    baseline_m: tuple[float, float, float] = (0.040, 0.003, 0.002)
+    rig_rotation_deg: tuple[float, float, float] = (0.8, -1.2, 1.5)
+    altitude_m: tuple[float, float] = (4.0, 8.0)
+    tilt_deg: float = 4.0  # maximum tilt from looking straight down
+    altitude_error: float = 0.05  # altimeter error (1 sigma, relative) for the calibrated method
+    canopy_height_m: tuple[float, float] = (0.1, 0.5)
+    texture_m_per_px: float = 0.008
+    noise: float = 0.01
+    n_pairs: int = 60
+    # known warp applied to real Agriculture-Vision NIR tiles
+    warp_rotation_deg: float = 3.0
+    warp_scale: float = 0.03
+    warp_shift_px: float = 15.0
+    warp_corner_px: float = 4.0
+    warp_crop_px: int = 384
+    # checkerboard for the calibration test
+    board: tuple[int, int] = (9, 6)
+    square_m: float = 0.025
+    n_board_views: int = 20
+
+
+@dataclass(frozen=True)
 class Config:
     seed: int = 42
     data: DataConfig = field(default_factory=DataConfig)
@@ -102,6 +150,8 @@ class Config:
     pix2pix: Pix2PixConfig = field(default_factory=Pix2PixConfig)
     diffusion: DiffusionConfig = field(default_factory=DiffusionConfig)
     timing: TimingConfig = field(default_factory=TimingConfig)
+    registration: RegistrationConfig = field(default_factory=RegistrationConfig)
+    synthetic: SyntheticConfig = field(default_factory=SyntheticConfig)
 
     def to_dict(self) -> dict:
         def conv(v):

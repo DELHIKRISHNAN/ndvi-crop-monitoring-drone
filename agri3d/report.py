@@ -138,6 +138,53 @@ def start_table() -> str:
     return table(head, rows) + "\n\n" + note
 
 
+METHOD_NAMES = {
+    "none": "No alignment",
+    "orb": "ORB features",
+    "sift": "SIFT features",
+    "ecc": "ECC on edges",
+    "mi": "Mutual information",
+    "best": "Best of SIFT, ECC, MI",
+    "calibrated": "Calibration + flight height",
+    "perfect": "True alignment (reference)",
+}
+
+
+def registration_table(which: str) -> str:
+    s = _load("registration_metrics.json")["sets"][which]
+    if not s["measured"]:
+        return "Not measured yet."
+    rows = []
+    for m, r in s["methods"].items():
+        e, (lo, hi) = r["marker_error_px"], r["success_share_ci95"]
+        rows.append(
+            [METHOD_NAMES[m], f"{e['median']:.2f}", f"{e['mean']:.2f}", f"{e['p95']:.2f}"]
+            + [f"{r['success_share']:.0%} ({lo:.0%} to {hi:.0%})"]
+            + [f"{r['wrong_but_not_reported_share']:.0%}" if m not in ("none", "perfect") else "-"]
+            + [f"{r['ndvi_mae_edges']:.3f}", f"{r['ndvi_mae_elsewhere']:.3f}"]
+        )
+    head = ["Method", "Median error (px)", "Mean", "95th percentile", "Success (95% interval)"]
+    head += ["Wrong without warning", "NDVI error at plant edges", "Elsewhere"]
+    n = next(iter(s["methods"].values()))["n_pairs"]
+    return table(head, rows) + f"\n\n{n} pairs."
+
+
+def calibration_table() -> str:
+    c = _load("calibration_synthetic.json")
+    e = c["error_vs_truth"]
+    rows = [
+        ["Views used", f"{c['n_views_used']} of {c['n_views']}"],
+        ["RGB / NIR reprojection error (px)", f"{c['rms_rgb_px']:.3f} / {c['rms_nir_px']:.3f}"],
+        [
+            "RGB / NIR focal length error",
+            f"{e['rgb_focal_error_pct']:.2f}% / {e['nir_focal_error_pct']:.2f}%",
+        ],
+        ["Rotation error between cameras", f"{e['rotation_error_deg']:.3f} degrees"],
+        ["Distance error between cameras", f"{e['baseline_error_mm']:.2f} mm"],
+    ]
+    return table(["Simulated checkerboard calibration", "Value"], rows)
+
+
 def manifest_table() -> str:
     with (AGRI3D_DIR / "data" / "MANIFEST.csv").open(newline="") as f:
         rows = [
@@ -169,6 +216,9 @@ BLOCKS = {
     "timing": timing_table,
     "uncertainty": uncertainty_table,
     "start": start_table,
+    "reg-crop": lambda: registration_table("crop_scenes"),
+    "reg-tiles": lambda: registration_table("warped_tiles"),
+    "calibration": calibration_table,
 }
 FILES = {README: BLOCKS, ROOT_README: {"summary": summary_table}}
 

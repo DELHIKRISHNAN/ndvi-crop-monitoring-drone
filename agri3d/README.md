@@ -4,7 +4,8 @@
 on top of this repository.
 
 **Status:** Phase 1 (estimating near-infrared from ordinary RGB images) is measured on a public
-dataset. Registration, 3D reconstruction and results on our own drone images do not exist yet.
+dataset. Phase 2 (aligning RGB and NIR photos) is measured on **synthetic pairs only**. 3D
+reconstruction and results on our own drone images do not exist yet.
 
 Every table below is generated from the files in `results/` by `python -m agri3d.report`.
 
@@ -148,6 +149,87 @@ The hardware differs, so the baseline (CPU) and the neural models (GPU) are not 
 | Diffusion | 17.1 | 17.1 | NVIDIA GeForce RTX 3060 (GPU) |
 <!-- timing:end -->
 
+## Phase 2: aligning RGB and NIR photos
+
+Two cameras side by side never see exactly the same picture, so red and NIR pixels do not match and
+NDVI goes wrong, mostly at plant edges. `register.py` finds the homography from RGB to NIR pixels.
+
+**These are synthetic tests, not flights.** Each pair has a known true alignment:
+
+- **Crop scenes:** a computer-generated row crop with raised plants, seen by two simulated cameras.
+- **Warped tiles:** real, aligned RGB and NIR from unseen test fields, with a known shift, rotation
+  and stretch added to the NIR.
+
+![Red and NIR overlaid, NDVI, and NDVI error before and after alignment](results/figures/registration_synthetic.png)
+
+Errors are measured at a grid of known points. A pair succeeds when its median error is below our
+own limit in `config.py`. Pairs a method gives up on are counted as unaligned, not dropped. "Wrong
+without warning" is the share of pairs where a method returned a bad result as if it were good.
+
+**Crop scenes**
+
+<!-- reg-crop:begin -->
+| Method | Median error (px) | Mean | 95th percentile | Success (95% interval) | Wrong without warning | NDVI error at plant edges | Elsewhere |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| No alignment | 11.44 | 12.55 | 22.95 | 0% (0% to 6%) | - | 0.062 | 0.050 |
+| ORB features | 11.47 | 12.82 | 23.30 | 0% (0% to 6%) | 2% | 0.062 | 0.051 |
+| SIFT features | 0.20 | 2.52 | 17.41 | 82% (70% to 89%) | 0% | 0.021 | 0.019 |
+| ECC on edges | 0.27 | 8.44 | 47.52 | 65% (52% to 76%) | 22% | 0.031 | 0.028 |
+| Mutual information | 0.07 | 0.09 | 0.23 | 100% (94% to 100%) | 0% | 0.011 | 0.011 |
+| Best of SIFT, ECC, MI | 0.12 | 0.15 | 0.38 | 100% (94% to 100%) | 0% | 0.011 | 0.011 |
+| Calibration + flight height | 0.18 | 0.22 | 0.47 | 100% (94% to 100%) | 0% | 0.012 | 0.011 |
+| True alignment (reference) | 0.00 | 0.00 | 0.00 | 100% (94% to 100%) | - | 0.012 | 0.011 |
+
+60 pairs.
+<!-- reg-crop:end -->
+
+**Warped real tiles**
+
+<!-- reg-tiles:begin -->
+| Method | Median error (px) | Mean | 95th percentile | Success (95% interval) | Wrong without warning | NDVI error at plant edges | Elsewhere |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| No alignment | 12.60 | 12.56 | 22.21 | 0% (0% to 6%) | - | 0.174 | 0.098 |
+| ORB features | 1.69 | 6.54 | 22.05 | 52% (39% to 64%) | 17% | 0.130 | 0.062 |
+| SIFT features | 1.10 | 5.07 | 20.48 | 63% (51% to 74%) | 12% | 0.108 | 0.054 |
+| ECC on edges | 0.97 | 4.10 | 19.37 | 72% (59% to 81%) | 20% | 0.108 | 0.052 |
+| Mutual information | 1.12 | 10.21 | 48.70 | 62% (49% to 73%) | 38% | 0.119 | 0.059 |
+| Best of SIFT, ECC, MI | 0.88 | 2.46 | 9.01 | 78% (66% to 87%) | 22% | 0.094 | 0.044 |
+| True alignment (reference) | 0.00 | 0.00 | 0.00 | 100% (94% to 100%) | - | 0.013 | 0.009 |
+
+60 pairs.
+<!-- reg-tiles:end -->
+
+**What this shows**
+
+- Alignment matters: without it, NDVI errors at plant edges are several times larger.
+- On real tiles, running SIFT, ECC and mutual information and keeping the result whose edges agree
+  best succeeded most often. Its lead over ECC alone is small but consistent (paired comparison in
+  `results/registration_metrics.json`).
+- It still fails on some tiles, and gives no warning when it does. Results on real flights must
+  therefore be checked against ground markers.
+- The crop scenes are clearly easier than the real tiles. Trust the real tiles more.
+- Checkerboard calibration plus flight height works without relying on image content, but this test
+  flatters it: the simulated rig is rigid, in sync and free of leftover lens distortion.
+
+**Calibration check**
+
+<!-- calibration:begin -->
+| Simulated checkerboard calibration | Value |
+| --- | --- |
+| Views used | 19 of 20 |
+| RGB / NIR reprojection error (px) | 0.034 / 0.045 |
+| RGB / NIR focal length error | 0.01% / 0.07% |
+| Rotation error between cameras | 0.015 degrees |
+| Distance error between cameras | 0.28 mm |
+<!-- calibration:end -->
+
+To align your own pair, or calibrate from your own checkerboard photos:
+
+```bash
+python -m agri3d.register --rgb a.jpg --nir b.jpg --method best --out aligned_nir.png
+python -m agri3d.calibrate --rgb-dir boards/rgb --nir-dir boards/nir --square-mm 25
+```
+
 ## Data
 
 [Agriculture-Vision](https://arxiv.org/abs/2001.01306), downloaded from the official public bucket.
@@ -220,6 +302,10 @@ python -m agri3d.evaluate_rgb2nir --model diffusion --seed 42 --device cuda
 python -m agri3d.analysis.compare_models --seed 42
 python -m agri3d.analysis.diffusion_start_check --seed 42
 python -m agri3d.analysis.plot_comparison --seed 42
+
+python -m agri3d.calibrate --synthetic --seed 42
+python -m agri3d.evaluate_registration --seed 42
+python -m agri3d.analysis.plot_registration --seed 42
 python -m agri3d.report
 python -m pytest agri3d/tests
 ```
@@ -241,13 +327,20 @@ between hardware and library versions.
 - **RGB cannot measure NIR.** A model infers plausible NIR from appearance. Stress that changes NIR
   before it changes visible colour can be missed.
 - **Uncertainty is not calibrated.** See above.
+- **Alignment is tested on synthetic pairs only.** In the crop scenes, soil brightness patterns are
+  partly shared between RGB and NIR by design, which probably favours mutual information. Real
+  photos add motion blur, exposure differences, timing gaps and lens distortion.
+- **The tiles' own alignment is taken as perfect.** Any small offset already in the dataset counts
+  as error against every method.
+- **One homography assumes flat ground.** Tall plants keep a small offset (parallax).
 - **Later phases** will add limits of their own: a small plot, uncalibrated consumer cameras and few
   ground-truth points.
 
 ## Not measured yet
 
 - Diffusion with a later start step on the full test set
-- Performance on our own registered RGB/NIR image pairs (Phase 2)
+- Alignment on our own photos, with ground markers
+- NIR estimation on our own registered RGB/NIR pairs
 - Variation between training seeds
 - The Colab notebook, end to end
 
@@ -259,4 +352,11 @@ between hardware and library versions.
 - Nichol and Dhariwal, Improved Denoising Diffusion Probabilistic Models, ICML 2021
 - Song et al., Denoising Diffusion Implicit Models, ICLR 2021
 - Lin et al., Common Diffusion Noise Schedules and Sample Steps are Flawed, WACV 2024
+- Lowe, Distinctive Image Features from Scale-Invariant Keypoints (SIFT), IJCV 2004
+- Rublee et al., ORB: An Efficient Alternative to SIFT or SURF, ICCV 2011
+- Evangelidis and Psarakis, Parametric Image Alignment Using Enhanced Correlation Coefficient
+  Maximization (ECC), IEEE TPAMI 2008
+- Studholme et al., An Overlap Invariant Entropy Measure of 3D Medical Image Alignment, Pattern
+  Recognition 1999
+- Zhang, A Flexible New Technique for Camera Calibration, IEEE TPAMI 2000
 - Wang et al., Image Quality Assessment (SSIM), IEEE TIP 2004
