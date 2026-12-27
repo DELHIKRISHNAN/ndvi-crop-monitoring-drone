@@ -162,7 +162,7 @@ To generate test data without flying the drone, run the mission orchestrator in 
 ```bash
 python -m main --simulate --backend-url http://127.0.0.1:8080/api/readings/batch
 ```
-This will generate simulated GPS coordinates, plant health data, and soil metrics, pushing them locally to your running backend.
+This will generate GPS coordinates, plant health data, and soil metrics, pushing them locally to your running backend.
 
 ### 4. 🤖 Quadruped Robot Configuration (Teleoperated Hardware)
 
