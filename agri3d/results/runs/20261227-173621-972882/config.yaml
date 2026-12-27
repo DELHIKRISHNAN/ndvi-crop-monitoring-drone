@@ -1,0 +1,171 @@
+script: analysis/plot_radiometry.py
+timestamp: 20261227-173621-972882
+git_commit: 7fe5d77deec8e44d67c582a87912a58ea2db54b0
+python: 3.10.0
+argv:
+- D:\ndvi_2019\ndvi_2019\ndvi-crop-monitoring-drone\agri3d\analysis\plot_radiometry.py
+config:
+  seed: 42
+  data:
+    dataset: data2019_miniscale
+    agvision_root: D:/ndvi_2019/ndvi_2019/ndvi-crop-monitoring-drone/agri3d/data/raw/data2019_miniscale
+    rgb_subdir: field_images/rgb
+    nir_subdir: field_images/nir
+    bounds_subdir: field_bounds
+    masks_subdir: field_masks
+    tile_size: 512
+    split_fractions:
+    - 0.7
+    - 0.15
+    - 0.15
+    split_file: D:/ndvi_2019/ndvi_2019/ndvi-crop-monitoring-drone/agri3d/results/agvision_field_split.json
+  ndvi:
+    eps: 1.0e-06
+    severe_stress: 0.2
+    moderate_stress: 0.5
+  quality:
+    min_jump: 200
+    flag_share: 0.001
+  baseline:
+    n_train_pixels: 2000000
+    texture_window: 5
+    max_iter: 300
+    learning_rate: 0.1
+    max_leaf_nodes: 63
+  pix2pix:
+    lambda_l1: 100.0
+    lr: 0.0002
+    betas:
+    - 0.5
+    - 0.999
+    batch_size: 8
+    crop: 256
+    epochs: 30
+  diffusion:
+    base_channels: 64
+    train_timesteps: 1000
+    schedule: cosine
+    ddim_steps: 50
+    ddim_eta: 0.0
+    n_samples: 5
+    batch_size: 8
+    crop: 256
+    iterations: 40000
+    lr: 0.0002
+  timing:
+    warmup: 3
+    repeats: 20
+  registration:
+    n_features: 4000
+    ratio_test: 0.85
+    ransac_px: 3.0
+    min_inliers: 10
+    pyramid:
+    - 8
+    - 4
+    - 2
+    - 1
+    ecc_iterations: 100
+    ecc_eps: 1.0e-05
+    mi_bins: 32
+    search_px: 48
+    max_corner_shift: 0.25
+    success_px: 2.0
+    marker_grid: 7
+    edge_px: 3
+  synthetic:
+    width: 640
+    height: 480
+    rgb_fx: 500.0
+    nir_fx: 512.0
+    baseline_m:
+    - 0.04
+    - 0.003
+    - 0.002
+    rig_rotation_deg:
+    - 0.8
+    - -1.2
+    - 1.5
+    altitude_m:
+    - 4.0
+    - 8.0
+    tilt_deg: 4.0
+    altitude_error: 0.05
+    canopy_height_m:
+    - 0.1
+    - 0.5
+    texture_m_per_px: 0.008
+    noise: 0.01
+    n_pairs: 60
+    warp_rotation_deg: 3.0
+    warp_scale: 0.03
+    warp_shift_px: 15.0
+    warp_corner_px: 4.0
+    warp_crop_px: 384
+    board:
+    - 9
+    - 6
+    square_m: 0.025
+    n_board_views: 20
+  flight:
+    corners:
+    - - 10.0
+      - -30.0
+    - - 10.0
+      - -29.999781
+    - - 10.0001266
+      - -29.999781
+    - - 10.0001266
+      - -30.0
+    home_offset_m:
+    - -6.0
+    - -6.0
+    altitude_m: 10.0
+    speed_mps: 1.2
+    front_overlap: 0.75
+    side_overlap: 0.7
+    oblique_deg: 35.0
+    canopy_top_m: 1.0
+    hfov_deg: 66.0
+    vfov_deg: 41.0
+    image_px:
+    - 2304
+    - 1296
+    shutter_s: 0.001
+    max_blur_px: 0.5
+    min_photo_interval_s: 1.0
+    max_flight_min: 12.0
+    turn_s: 5.0
+    fence_buffer_m: 10.0
+    firmware: 3
+    solar_window_h: 2.0
+    n_markers: 5
+  radiometry:
+    panel_reflectance:
+    - 0.05
+    - 0.25
+    - 0.55
+    saturation: 0.98
+    max_panel_drift: 0.05
+    n_flats: 20
+    n_flight_pairs: 20
+    metres_per_px: 0.02
+    cell_px: 5
+    bits: 10
+    black_level: 64
+    full_well: 6000.0
+    read_noise: 4.0
+    auto_target: 0.35
+    exposure_spread: 0.1
+    light_level:
+    - 0.6
+    - 1.0
+    nir_red_ratio:
+    - 0.85
+    - 1.15
+    drift_common: 0.04
+    drift_band: 0.01
+    panel_error: 0.02
+    flat_unevenness: 0.02
+    position_jitter_m: 0.3
+seed_used: 42

@@ -1,0 +1,4 @@
+{
+ "measured": false,
+ "reason": "needs an NVIDIA GPU: run notebooks/gsplat.ipynb"
+}

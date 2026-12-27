@@ -4,8 +4,10 @@
 on top of this repository.
 
 **Status:** Phase 1 (estimating near-infrared from ordinary RGB images) is measured on a public
-dataset. Phase 2 (aligning RGB and NIR photos) is measured on **synthetic pairs only**. 3D
-reconstruction and results on our own drone images do not exist yet.
+dataset. Phase 2 (aligning RGB and NIR photos) is measured on **synthetic pairs only**.
+Phase 3 has flight plans, a capture protocol and brightness correction, measured in **simulation
+only**; nothing has been flown. Phase 4 has 3D reconstruction, also measured on **simulated flights
+only**; Gaussian Splatting is written but has not been run. 3D NDVI and results on our own drone images do not exist yet.
 
 Every table below is generated from the files in `results/` by `python -m agri3d.report`.
 
@@ -230,6 +232,109 @@ python -m agri3d.register --rgb a.jpg --nir b.jpg --method best --out aligned_ni
 python -m agri3d.calibrate --rgb-dir boards/rgb --nir-dir boards/nir --square-mm 25
 ```
 
+## Phase 3: flying the plot and correcting brightness
+
+- **[Capture protocol](docs/capture_protocol.md):** checklists for the cameras, panels, ground
+  markers and flights.
+- **Flight plans:** `flight_plan.py` writes a straight-down grid and an oblique grid for
+  QGroundControl from the plot corners. The [example plans](results/flight_plans/) use a plot in the
+  open ocean. A real plot goes in `agri3d/local/`, which git ignores, so its location stays private.
+- **Brightness correction:** `radiometry.py` removes the darkening towards image corners (vignette)
+  using flat-field photos, then converts brightness to reflectance with panels of known reflectance
+  (the empirical line method).
+
+**These are simulated flights.** Each simulated plot is flown twice under different light and exposure
+while the crop stays the same, so any NDVI change comes from the camera or the light.
+
+![NDVI maps of two simulated flights before and after correction](results/figures/radiometry_synthetic.png)
+
+<!-- radiometry:begin -->
+| Method | NDVI difference between flights | Stress class changes between flights | NDVI error vs truth | Wrong stress class |
+| --- | --- | --- | --- | --- |
+| Raw brightness | 0.078 (0.056 to 0.102) | 5.6% (4.0% to 7.3%) | 0.171 (0.148 to 0.193) | 16.6% (14.2% to 19.0%) |
+| Vignette correction only | 0.078 (0.056 to 0.102) | 5.5% (3.9% to 7.2%) | 0.179 (0.160 to 0.197) | 17.2% (15.1% to 19.2%) |
+| Panels only | 0.005 (0.004 to 0.006) | 1.0% (0.7% to 1.2%) | 0.025 (0.018 to 0.032) | 4.2% (2.8% to 5.9%) |
+| Vignette + panels | 0.004 (0.003 to 0.005) | 0.6% (0.5% to 0.8%) | 0.008 (0.006 to 0.010) | 1.1% (0.8% to 1.5%) |
+| Vignette + panels, ordinary 8-bit photos | 0.005 (0.004 to 0.006) | 0.6% (0.5% to 0.8%) | 0.041 (0.038 to 0.044) | 7.6% (7.1% to 8.2%) |
+| Vignette + panels, auto exposure left on | 0.073 (0.052 to 0.095) | 18.9% (10.2% to 29.3%) | 0.046 (0.035 to 0.056) | 10.8% (6.6% to 15.7%) |
+
+Mean and 95% interval over 20 simulated plots.
+<!-- radiometry:end -->
+
+**What this shows**
+
+- Without correction, the same unchanged crop gets clearly different NDVI on two flights.
+- The panels do most of the work. Vignette correction alone does not help, but added to the panels it
+  brings NDVI closer to the truth.
+- **Two flights agreeing does not prove NDVI is right.** Ordinary 8-bit photos agree between flights
+  almost as well as raw ones, yet are several times further from the truth. Save raw photos.
+- **Fixed exposure is essential.** With auto exposure left on, the flights disagree about as much as
+  with no correction at all, and more of the plot changes stress class.
+
+## Phase 4: 3D reconstruction
+
+```mermaid
+flowchart LR
+  A[Drone photos with GPS] --> B[COLMAP: camera positions and sparse points]
+  C[Surveyed ground markers] --> D[Scale and position]
+  B --> D
+  D --> E[Metric 3D model]
+  E --> F[3D Gaussian Splatting, GPU]
+  E --> G[Dense point cloud, GPU]
+```
+
+- **`sfm.py`** finds where every photo was taken, using photo GPS as a loose hint, then scales and
+  positions the model with ground markers. It runs on an ordinary laptop, and the same photos and
+  seed give the same model on the same computer.
+- **`splat.py`** trains 3D Gaussian Splatting and scores it on every 8th photo, kept out of training.
+  **`dense.py`** builds COLMAP's dense cloud. Both need an NVIDIA GPU:
+  [`notebooks/gsplat.ipynb`](notebooks/gsplat.ipynb).
+- **`scene3d.py`** simulates the Phase 3 flights over uneven ground with raised plants, a distorted
+  lens, wind, noisy GPS, tape error and imprecise marker clicks. The true shape is known.
+
+![Position error at markers for GPS and ground markers](results/figures/sfm_synthetic.png)
+
+Marker error is the honest version: each marker is checked with a model placed using only the others.
+
+<!-- sfm:begin -->
+| Simulated flights | Straight-down photos only | Straight-down + oblique photos |
+| --- | --- | --- |
+| Photos placed | 85 of 85 | 256 of 256 |
+| Reprojection error (px) | 0.54 (0.48 to 0.57) | 0.49 (0.47 to 0.51) |
+| Photos per 3D point | 4.5 (4.5 to 4.7) | 4.3 (4.1 to 4.5) |
+| Focal length error (%) | 1.09 (0.37 to 1.52) | 0.44 (0.33 to 0.53) |
+| **Marker error, marker left out (cm)** | 7.1 (6.7 to 7.7) | 4.4 (3.9 to 5.0) |
+| Marker error, GPS only (cm) | 110 (67 to 142) | 54 (52 to 57) |
+| Camera position error (cm) | 17.3 (15.6 to 19.7) | 8.7 (7.4 to 11.4) |
+| Bare-ground height error (cm) | 3.0 (2.1 to 3.5) | 3.7 (2.6 to 4.5) |
+| Height error, all points (cm) | 5.4 (3.4 to 6.4) | 9.0 (7.6 to 10.0) |
+
+Mean (smallest to largest) over 3 simulated plots.
+<!-- sfm:end -->
+
+<!-- gpu3d:begin -->
+| Needs a GPU | Result |
+| --- | --- |
+| 3D Gaussian Splatting | Not measured: needs an NVIDIA GPU: run notebooks/gsplat.ipynb |
+| COLMAP dense point cloud | Not measured: needs an NVIDIA GPU: run notebooks/gsplat.ipynb |
+<!-- gpu3d:end -->
+
+**What this shows**
+
+- **Ground markers matter most.** Without them, the model is off by around half a metre or more,
+  because it can only be as well placed as the photo GPS.
+- **Oblique photos improve the camera estimate.** They pin down the focal length, which straight-down
+  photos confuse with flight height, and they reduce the error at markers and camera positions.
+- **Oblique photos do not improve the measured ground height here.** Heights are also much less
+  accurate on plants than on bare ground, because plant sides are steep and partly hidden.
+
+With your own photos (file formats are at the top of `agri3d/sfm.py`):
+
+```bash
+python -m agri3d.sfm --images photos/ --markers markers.csv --clicks clicks.csv \
+  --out agri3d/local/sfm
+```
+
 ## Data
 
 [Agriculture-Vision](https://arxiv.org/abs/2001.01306), downloaded from the official public bucket.
@@ -306,6 +411,13 @@ python -m agri3d.analysis.plot_comparison --seed 42
 python -m agri3d.calibrate --synthetic --seed 42
 python -m agri3d.evaluate_registration --seed 42
 python -m agri3d.analysis.plot_registration --seed 42
+
+python -m agri3d.flight_plan --seed 42
+python -m agri3d.evaluate_radiometry --seed 42
+python -m agri3d.analysis.plot_radiometry --seed 42
+
+python -m agri3d.evaluate_sfm --seed 42
+python -m agri3d.analysis.plot_sfm --seed 42
 python -m agri3d.report
 python -m pytest agri3d/tests
 ```
@@ -333,12 +445,29 @@ between hardware and library versions.
 - **The tiles' own alignment is taken as perfect.** Any small offset already in the dataset counts
   as error against every method.
 - **One homography assumes flat ground.** Tall plants keep a small offset (parallax).
+- **Brightness correction is tested in simulation only.** The simulated cameras respond linearly, the
+  crop reflects light equally in all directions, and photo positions and alignment are perfect. Real
+  leaves look brighter or darker with the viewing angle and sun, which panels cannot correct.
+- **The panels' reflectance must be known near 850 nm.** An error there shifts every NDVI value and
+  does not show up when two flights are compared.
+- **The flight plans have not been opened in QGroundControl or flown.** They are checked by tests of
+  their geometry and structure only.
+- **3D accuracy is tested on simulated flights only.** The simulated plants do not move in the wind and
+  look the same from every side, the lighting is constant and the photos are sharp. Real errors will
+  be larger. Only a few plots were simulated, so ranges are given instead of confidence intervals.
+- **Few markers.** Five markers show whether the model fits near them, not everywhere in the plot.
+- **Gaussian Splatting scores will be slightly flattering.** Camera positions are estimated from all
+  photos, including the held-out ones.
 - **Later phases** will add limits of their own: a small plot, uncalibrated consumer cameras and few
   ground-truth points.
 
 ## Not measured yet
 
 - Diffusion with a later start step on the full test set
+- NDVI agreement between two real flights, and the vignette of our own cameras
+- The flight plans on a real drone or in a flight simulator
+- 3D Gaussian Splatting and the dense point cloud (need a GPU)
+- 3D reconstruction from our own photos, with surveyed markers
 - Alignment on our own photos, with ground markers
 - NIR estimation on our own registered RGB/NIR pairs
 - Variation between training seeds
@@ -359,4 +488,13 @@ between hardware and library versions.
 - Studholme et al., An Overlap Invariant Entropy Measure of 3D Medical Image Alignment, Pattern
   Recognition 1999
 - Zhang, A Flexible New Technique for Camera Calibration, IEEE TPAMI 2000
+- Smith and Milton, The Use of the Empirical Line Method to Calibrate Remotely Sensed Data to
+  Reflectance, International Journal of Remote Sensing 1999
+- Schönberger and Frahm, Structure-from-Motion Revisited (COLMAP), CVPR 2016
+- Schönberger et al., Pixelwise View Selection for Unstructured Multi-View Stereo, ECCV 2016
+- Kerbl et al., 3D Gaussian Splatting for Real-Time Radiance Field Rendering, ACM TOG 2023
+- Umeyama, Least-Squares Estimation of Transformation Parameters Between Two Point Patterns, IEEE
+  TPAMI 1991
+- Zhang et al., The Unreasonable Effectiveness of Deep Features as a Perceptual Metric (LPIPS),
+  CVPR 2018
 - Wang et al., Image Quality Assessment (SSIM), IEEE TIP 2004

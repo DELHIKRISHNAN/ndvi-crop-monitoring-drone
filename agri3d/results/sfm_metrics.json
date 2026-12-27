@@ -1,0 +1,366 @@
+{
+ "synthetic": true,
+ "seed": 42,
+ "n_scenes": 3,
+ "flights": {
+  "nadir": {
+   "photos": {
+    "mean": 85.0,
+    "min": 85.0,
+    "max": 85.0
+   },
+   "photos_registered": {
+    "mean": 85.0,
+    "min": 85.0,
+    "max": 85.0
+   },
+   "points": {
+    "mean": 17277.666666666668,
+    "min": 16050.0,
+    "max": 18752.0
+   },
+   "mean_reprojection_error_px": {
+    "mean": 0.5385211767086634,
+    "min": 0.4799798244700555,
+    "max": 0.5700944306906178
+   },
+   "mean_track_length": {
+    "mean": 4.5453582689793235,
+    "min": 4.460685358255452,
+    "max": 4.705951365187714
+   },
+   "markers_left_out.n": {
+    "mean": 5.0,
+    "min": 5.0,
+    "max": 5.0
+   },
+   "markers_left_out.rmse_3d_m": {
+    "mean": 0.07137774640301507,
+    "min": 0.06662056698536006,
+    "max": 0.07694879002365983
+   },
+   "markers_left_out.rmse_horizontal_m": {
+    "mean": 0.02509623284599014,
+    "min": 0.014867207559981103,
+    "max": 0.03036835523302399
+   },
+   "markers_left_out.rmse_vertical_m": {
+    "mean": 0.0662168161727043,
+    "min": 0.059456782433508236,
+    "max": 0.0754988902267691
+   },
+   "markers_left_out.max_3d_m": {
+    "mean": 0.09426446332343064,
+    "min": 0.08331231229130248,
+    "max": 0.10051252783356728
+   },
+   "focal_error_pct": {
+    "mean": 1.0941172800034593,
+    "min": 0.36763562678978623,
+    "max": 1.5198560712757603
+   },
+   "with_markers.camera_position.n": {
+    "mean": 85.0,
+    "min": 85.0,
+    "max": 85.0
+   },
+   "with_markers.camera_position.rmse_3d_m": {
+    "mean": 0.17340321333496003,
+    "min": 0.15638376346791152,
+    "max": 0.19675819290366853
+   },
+   "with_markers.camera_position.rmse_horizontal_m": {
+    "mean": 0.09656622550046211,
+    "min": 0.06564943222725332,
+    "max": 0.13528648722809167
+   },
+   "with_markers.camera_position.rmse_vertical_m": {
+    "mean": 0.13589047585303246,
+    "min": 0.07844391531451687,
+    "max": 0.17559885943907116
+   },
+   "with_markers.camera_position.max_3d_m": {
+    "mean": 0.279737583429947,
+    "min": 0.2208898973731346,
+    "max": 0.31389183468588705
+   },
+   "with_markers.surface.bare_ground_median_abs_m": {
+    "mean": 0.029577807752776703,
+    "min": 0.021355661555316985,
+    "max": 0.03523341618187281
+   },
+   "with_markers.surface.bare_ground_median_signed_m": {
+    "mean": 0.01905274583286598,
+    "min": 0.010335069995152324,
+    "max": 0.025952944829789715
+   },
+   "with_markers.surface.n_points": {
+    "mean": 11130.0,
+    "min": 10533.0,
+    "max": 11752.0
+   },
+   "with_markers.surface.median_abs_m": {
+    "mean": 0.05354963651439141,
+    "min": 0.03378852457112291,
+    "max": 0.06363371632756731
+   },
+   "with_markers.surface.p90_abs_m": {
+    "mean": 0.33729799087473283,
+    "min": 0.3245051547188087,
+    "max": 0.3451633790137315
+   },
+   "with_markers.surface.median_signed_m": {
+    "mean": -0.001083764178806253,
+    "min": -0.0036775313182602076,
+    "max": 0.0005551503023788484
+   },
+   "with_markers.scale_error_pct": {
+    "mean": 0.3622690475231523,
+    "min": 0.18262793246240916,
+    "max": 0.7208296151960503
+   },
+   "with_gps_only.markers.n": {
+    "mean": 5.0,
+    "min": 5.0,
+    "max": 5.0
+   },
+   "with_gps_only.markers.rmse_3d_m": {
+    "mean": 1.1001475033170285,
+    "min": 0.672523494082482,
+    "max": 1.4190790665091384
+   },
+   "with_gps_only.markers.rmse_horizontal_m": {
+    "mean": 0.7676359272215997,
+    "min": 0.3893984043497118,
+    "max": 1.123540136647957
+   },
+   "with_gps_only.markers.rmse_vertical_m": {
+    "mean": 0.7767298224407971,
+    "min": 0.5483217420299952,
+    "max": 0.9150096294395986
+   },
+   "with_gps_only.markers.max_3d_m": {
+    "mean": 1.4630417778131222,
+    "min": 1.0106115474458093,
+    "max": 1.6929162082538087
+   },
+   "with_gps_only.camera_position.n": {
+    "mean": 85.0,
+    "min": 85.0,
+    "max": 85.0
+   },
+   "with_gps_only.camera_position.rmse_3d_m": {
+    "mean": 0.7053904915484465,
+    "min": 0.5092212138748284,
+    "max": 0.8146407241447791
+   },
+   "with_gps_only.camera_position.rmse_horizontal_m": {
+    "mean": 0.27899567730651825,
+    "min": 0.15189484033332612,
+    "max": 0.418043224047374
+   },
+   "with_gps_only.camera_position.rmse_vertical_m": {
+    "mean": 0.6356608238193201,
+    "min": 0.4335793971080563,
+    "max": 0.8003545882390152
+   },
+   "with_gps_only.camera_position.max_3d_m": {
+    "mean": 1.3472094121866582,
+    "min": 0.9908965655464854,
+    "max": 1.5797997734501976
+   },
+   "with_gps_only.scale_error_pct": {
+    "mean": 1.2332861526655654,
+    "min": 0.06146383317642279,
+    "max": 3.539611247362129
+   },
+   "seconds": {
+    "mean": 206.16008003552756,
+    "min": 203.38356184959412,
+    "max": 210.89458084106445
+   }
+  },
+  "nadir_oblique": {
+   "photos": {
+    "mean": 256.0,
+    "min": 256.0,
+    "max": 256.0
+   },
+   "photos_registered": {
+    "mean": 256.0,
+    "min": 256.0,
+    "max": 256.0
+   },
+   "points": {
+    "mean": 46207.0,
+    "min": 43553.0,
+    "max": 47832.0
+   },
+   "mean_reprojection_error_px": {
+    "mean": 0.4902852040382342,
+    "min": 0.47104869790935605,
+    "max": 0.5064007131937963
+   },
+   "mean_track_length": {
+    "mean": 4.306169694367891,
+    "min": 4.14412325212959,
+    "max": 4.533743100852986
+   },
+   "markers_left_out.n": {
+    "mean": 5.0,
+    "min": 5.0,
+    "max": 5.0
+   },
+   "markers_left_out.rmse_3d_m": {
+    "mean": 0.044167495094278385,
+    "min": 0.03880835829032717,
+    "max": 0.050229990912281794
+   },
+   "markers_left_out.rmse_horizontal_m": {
+    "mean": 0.021714570861379106,
+    "min": 0.016893421744365495,
+    "max": 0.02502878318318278
+   },
+   "markers_left_out.rmse_vertical_m": {
+    "mean": 0.03840984216250007,
+    "min": 0.034938531379515726,
+    "max": 0.04355010906320602
+   },
+   "markers_left_out.max_3d_m": {
+    "mean": 0.05991152343731617,
+    "min": 0.05306499113302157,
+    "max": 0.06883528303612363
+   },
+   "focal_error_pct": {
+    "mean": 0.4400986454995685,
+    "min": 0.3300995648703786,
+    "max": 0.5269656698816405
+   },
+   "with_markers.camera_position.n": {
+    "mean": 256.0,
+    "min": 256.0,
+    "max": 256.0
+   },
+   "with_markers.camera_position.rmse_3d_m": {
+    "mean": 0.0872376192745551,
+    "min": 0.07352156924614853,
+    "max": 0.11400348718408822
+   },
+   "with_markers.camera_position.rmse_horizontal_m": {
+    "mean": 0.07686439227314563,
+    "min": 0.0649570972813804,
+    "max": 0.09861794099522739
+   },
+   "with_markers.camera_position.rmse_vertical_m": {
+    "mean": 0.041088708397572594,
+    "min": 0.030232271675651005,
+    "max": 0.057195251586075024
+   },
+   "with_markers.camera_position.max_3d_m": {
+    "mean": 0.2072091841685283,
+    "min": 0.1717683738678859,
+    "max": 0.2384947668264286
+   },
+   "with_markers.surface.bare_ground_median_abs_m": {
+    "mean": 0.03730452297608192,
+    "min": 0.026011341269284394,
+    "max": 0.04500049166418307
+   },
+   "with_markers.surface.bare_ground_median_signed_m": {
+    "mean": 0.024458731868813793,
+    "min": 0.010691145554601711,
+    "max": 0.03392289208341159
+   },
+   "with_markers.surface.n_points": {
+    "mean": 22314.0,
+    "min": 21425.0,
+    "max": 22892.0
+   },
+   "with_markers.surface.median_abs_m": {
+    "mean": 0.08962763721054372,
+    "min": 0.07623882861587905,
+    "max": 0.09990222634327672
+   },
+   "with_markers.surface.p90_abs_m": {
+    "mean": 0.32769116790744973,
+    "min": 0.3182984834575852,
+    "max": 0.3410031259099466
+   },
+   "with_markers.surface.median_signed_m": {
+    "mean": -0.007650548138515549,
+    "min": -0.013194649431351735,
+    "max": -4.535180245213155e-05
+   },
+   "with_markers.scale_error_pct": {
+    "mean": 0.36744489799949154,
+    "min": 0.12769006821646833,
+    "max": 0.6206598969605404
+   },
+   "with_gps_only.markers.n": {
+    "mean": 5.0,
+    "min": 5.0,
+    "max": 5.0
+   },
+   "with_gps_only.markers.rmse_3d_m": {
+    "mean": 0.5382113365962162,
+    "min": 0.5157655262135769,
+    "max": 0.571776423302269
+   },
+   "with_gps_only.markers.rmse_horizontal_m": {
+    "mean": 0.3291067606084124,
+    "min": 0.2009243787815139,
+    "max": 0.4670945184328227
+   },
+   "with_gps_only.markers.rmse_vertical_m": {
+    "mean": 0.3978551920702478,
+    "min": 0.24423093754198616,
+    "max": 0.4750194438563863
+   },
+   "with_gps_only.markers.max_3d_m": {
+    "mean": 0.6733390633775563,
+    "min": 0.5899390546989893,
+    "max": 0.8178775355732861
+   },
+   "with_gps_only.camera_position.n": {
+    "mean": 256.0,
+    "min": 256.0,
+    "max": 256.0
+   },
+   "with_gps_only.camera_position.rmse_3d_m": {
+    "mean": 0.39528595108595915,
+    "min": 0.32491472143458705,
+    "max": 0.47711104598912113
+   },
+   "with_gps_only.camera_position.rmse_horizontal_m": {
+    "mean": 0.16102970247441936,
+    "min": 0.14793905719877942,
+    "max": 0.17253989516872004
+   },
+   "with_gps_only.camera_position.rmse_vertical_m": {
+    "mean": 0.36009763509566056,
+    "min": 0.28129613164360695,
+    "max": 0.4448201150802427
+   },
+   "with_gps_only.camera_position.max_3d_m": {
+    "mean": 0.7763607580718214,
+    "min": 0.6257654704277799,
+    "max": 1.0407939828970127
+   },
+   "with_gps_only.scale_error_pct": {
+    "mean": 0.856861208078119,
+    "min": 0.48660494992572856,
+    "max": 1.1331270947998462
+   },
+   "seconds": {
+    "mean": 813.7303332487742,
+    "min": 726.3052825927734,
+    "max": 904.4896759986877
+   }
+  }
+ },
+ "own_flights": {
+  "measured": false,
+  "reason": "no flights with our own cameras yet"
+ },
+ "run_dir": "results/runs/20261227-184056-272233"
+}

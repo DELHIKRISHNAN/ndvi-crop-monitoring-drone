@@ -1,4 +1,4 @@
-"""Fill the generated tables in both READMEs from results/*.json (no hand-typed numbers).
+"""Fill the generated tables in the READMEs and capture protocol from results/*.json (no hand-typed numbers).
 
 python -m agri3d.report           rewrite the tables
 python -m agri3d.report --check   exit 1 if a README does not match the results files
@@ -16,6 +16,7 @@ from agri3d.config import AGRI3D_DIR, CONFIG, RESULTS_DIR
 
 README = AGRI3D_DIR / "README.md"
 ROOT_README = AGRI3D_DIR.parent / "README.md"
+PROTOCOL = AGRI3D_DIR / "docs" / "capture_protocol.md"
 NAMES = {
     "ref_const_train_mean": "Flat guess (training mean)",
     "baseline": "Per-pixel baseline",
@@ -185,6 +186,114 @@ def calibration_table() -> str:
     return table(["Simulated checkerboard calibration", "Value"], rows)
 
 
+def flight_table() -> str:
+    r = _load("flight_plan.json")["flights"]
+    rows = [
+        ["Camera tilt from straight down", "camera_tilt_deg", "{:.0f} degrees"],
+        ["Height", "altitude_m", "{:.0f} m"],
+        ["Speed", "speed_mps", "{:.1f} m/s"],
+        ["Flight lines", "n_lines", "{}"],
+        ["Distance between lines", "line_spacing_m", "{:.2f} m"],
+        ["Distance between photos", "photo_spacing_m", "{:.2f} m"],
+        ["Time between photos", "photo_interval_s", "{:.1f} s"],
+        ["Photos per camera", "n_photos", "{}"],
+        ["Ground size of one pixel", "ground_px_mm", "{:.1f} mm"],
+        ["Motion blur", "motion_blur_px", "{:.2f} px"],
+        ["Estimated flight time", "estimated_minutes", "{:.1f} min"],
+    ]
+    body = [[n, f.format(r["nadir"][k]), f.format(r["oblique"][k])] for n, k, f in rows]
+    return table(["Example plot", "Straight-down flight", "Oblique flight"], body)
+
+
+STAGE_NAMES = {
+    "raw": "Raw brightness",
+    "vignette": "Vignette correction only",
+    "panels": "Panels only",
+    "both": "Vignette + panels",
+    "both_8bit": "Vignette + panels, ordinary 8-bit photos",
+    "both_auto_exposure": "Vignette + panels, auto exposure left on",
+}
+
+
+def radiometry_table() -> str:
+    d = _load("radiometry_metrics.json")
+
+    def cell(v, pct=False):
+        lo, hi = v["ci95"]
+        f = "{:.1%}" if pct else "{:.3f}"
+        return f"{f.format(v['mean'])} ({f.format(lo)} to {f.format(hi)})"
+
+    rows = [
+        [name, cell(r["between_flights_map"]), cell(r["class_change"], True)]
+        + [cell(r["error_vs_truth"]), cell(r["class_wrong"], True)]
+        for k, name in STAGE_NAMES.items()
+        for r in [d["stages"][k]]
+    ]
+    head = ["Method", "NDVI difference between flights", "Stress class changes between flights"]
+    head += ["NDVI error vs truth", "Wrong stress class"]
+    n = d["n_flight_pairs"]
+    return table(head, rows) + f"\n\nMean and 95% interval over {n} simulated plots."
+
+
+def sfm_table() -> str:
+    d = _load("sfm_metrics.json")
+    f = d["flights"]
+    rows = [
+        ["Photos placed", "photos_registered", 1, "{:.0f}"],
+        ["Reprojection error (px)", "mean_reprojection_error_px", 1, "{:.2f}"],
+        ["Photos per 3D point", "mean_track_length", 1, "{:.1f}"],
+        ["Focal length error (%)", "focal_error_pct", 1, "{:.2f}"],
+        ["**Marker error, marker left out (cm)**", "markers_left_out.rmse_3d_m", 100, "{:.1f}"],
+        ["Marker error, GPS only (cm)", "with_gps_only.markers.rmse_3d_m", 100, "{:.0f}"],
+        ["Camera position error (cm)", "with_markers.camera_position.rmse_3d_m", 100, "{:.1f}"],
+        [
+            "Bare-ground height error (cm)",
+            "with_markers.surface.bare_ground_median_abs_m",
+            100,
+            "{:.1f}",
+        ],
+        ["Height error, all points (cm)", "with_markers.surface.median_abs_m", 100, "{:.1f}"],
+    ]
+
+    def cell(v, scale, fmt):
+        m, lo, hi = (fmt.format(v[k] * scale) for k in ("mean", "min", "max"))
+        return m if lo == hi else f"{m} ({lo} to {hi})"
+
+    total = {k: f[k]["photos"]["mean"] for k in f}
+    body = []
+    for name, key, scale, fmt in rows:
+        cells = [cell(f[k][key], scale, fmt) for k in ("nadir", "nadir_oblique")]
+        if key == "photos_registered":
+            cells = [
+                f"{c} of {total[k]:.0f}"
+                for c, k in zip(cells, ("nadir", "nadir_oblique"), strict=True)
+            ]
+        body.append([name, *cells])
+    head = ["Simulated flights", "Straight-down photos only", "Straight-down + oblique photos"]
+    return (
+        table(head, body) + f"\n\nMean (smallest to largest) over {d['n_scenes']} simulated plots."
+    )
+
+
+def gpu_table() -> str:
+    g, m = _load("gsplat_metrics.json"), _load("dense_mvs_metrics.json")
+    rows = []
+    if g["measured"]:
+        text = f"PSNR {g['psnr']:.1f} dB, SSIM {g['ssim']:.3f}, LPIPS {g['lpips']:.3f}"
+        rows.append(["3D Gaussian Splatting", f"{text} on {g['n_held_out']} unseen photos"])
+    else:
+        rows.append(["3D Gaussian Splatting", f"Not measured: {g['reason']}"])
+    if m["measured"]:
+        text = f"{m['n_points']:,} points"
+        if "surface" in m:
+            err = 100 * m["surface"]["bare_ground_median_abs_m"]
+            text += f", bare-ground height error {err:.1f} cm"
+        rows.append(["COLMAP dense point cloud", text])
+    else:
+        rows.append(["COLMAP dense point cloud", f"Not measured: {m['reason']}"])
+    return table(["Needs a GPU", "Result"], rows)
+
+
 def manifest_table() -> str:
     with (AGRI3D_DIR / "data" / "MANIFEST.csv").open(newline="") as f:
         rows = [
@@ -219,8 +328,15 @@ BLOCKS = {
     "reg-crop": lambda: registration_table("crop_scenes"),
     "reg-tiles": lambda: registration_table("warped_tiles"),
     "calibration": calibration_table,
+    "radiometry": radiometry_table,
+    "sfm": sfm_table,
+    "gpu3d": gpu_table,
 }
-FILES = {README: BLOCKS, ROOT_README: {"summary": summary_table}}
+FILES = {
+    README: BLOCKS,
+    ROOT_README: {"summary": summary_table},
+    PROTOCOL: {"flight": flight_table},
+}
 
 
 def fill(text: str, blocks: dict[str, str]) -> str:

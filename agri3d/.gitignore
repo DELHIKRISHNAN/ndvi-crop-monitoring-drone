@@ -4,3 +4,5 @@ models/
 # panels show Agriculture-Vision imagery; licence forbids redistribution
 results/**/rgb2nir_panel_*.png
 *.part
+# real plot corners and flight plans: the repository is public
+local/

@@ -1,0 +1,44 @@
+{
+ "example_plot": true,
+ "flight_tested": false,
+ "flights": {
+  "nadir": {
+   "camera_tilt_deg": 0.0,
+   "plot_area_m2": 336.2248923490845,
+   "altitude_m": 10.0,
+   "speed_mps": 1.2,
+   "n_lines": 5,
+   "n_photos": 85,
+   "path_m": 195.7527205879222,
+   "estimated_minutes": 3.5521211192766975,
+   "photo_interval_s": 1.4020675480680176,
+   "motion_blur_px": 0.2128709325977279,
+   "footprint_across_m": 11.689336677555191,
+   "footprint_along_m": 6.729924230726485,
+   "line_spacing_m": 3.506801003266558,
+   "photo_spacing_m": 1.6824810576816212,
+   "ground_px_mm": 5.637218690950613,
+   "look_ahead_m": 0.0,
+   "problems": []
+  },
+  "oblique": {
+   "camera_tilt_deg": 35.0,
+   "plot_area_m2": 336.2248923490845,
+   "altitude_m": 10.0,
+   "speed_mps": 1.2,
+   "n_lines": 9,
+   "n_photos": 171,
+   "path_m": 365.798601706327,
+   "estimated_minutes": 6.580536134810098,
+   "photo_interval_s": 1.4020675480680176,
+   "motion_blur_px": 0.17437365960713302,
+   "footprint_across_m": 11.309304614274613,
+   "footprint_along_m": 6.729924230726485,
+   "line_spacing_m": 3.3927913842823845,
+   "photo_spacing_m": 1.6824810576816212,
+   "ground_px_mm": 6.881773329203628,
+   "look_ahead_m": 7.002075382097097,
+   "problems": []
+  }
+ }
+}

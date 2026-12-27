@@ -18,7 +18,7 @@ def test_fill_requires_block():
         fill("no markers", {"m": "x"})
 
 
-@pytest.mark.parametrize("path", list(FILES), ids=["agri3d", "root"])
+@pytest.mark.parametrize("path", list(FILES), ids=["agri3d", "root", "protocol"])
 def test_readme_matches_results_files(path):
     text = path.read_text(encoding="utf-8")
     assert fill(text, {k: f() for k, f in FILES[path].items()}) == text
